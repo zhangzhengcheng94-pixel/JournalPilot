@@ -1,0 +1,646 @@
+/* Parallel labels and discovery */
+.pair {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: inherit;
+  line-height: 1.23;
+  vertical-align: middle;
+}
+.pair > span + span {
+  font-size: 0.85em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+nav {
+  gap: clamp(14px, 2.1vw, 32px);
+}
+.nav .pair,
+.navtail .pair {
+  align-items: flex-start;
+  text-align: left;
+}
+.language {
+  display: flex;
+  padding: 3px;
+  background: #f1f4fa;
+  gap: 1px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.language button {
+  display: block;
+  border-radius: 7px;
+  padding: 5px 8px;
+  color: #536884;
+  font: 600 12px/1.3 system-ui;
+}
+.language button:hover {
+  color: var(--accent);
+}
+.language [aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 3px #25478520;
+  color: var(--accent);
+}
+.navtail {
+  gap: 17px;
+}
+:root[data-lang='dual'] .nav {
+  font-size: 14px;
+}
+:root[data-lang='dual'] .formhead h2 {
+  font-size: 16px;
+  gap: 6px;
+}
+:root[data-lang='dual'] .formhead > div {
+  gap: 5px;
+}
+:root[data-lang='dual'] .formhead .textbtn {
+  font-size: 13px;
+  gap: 3px;
+}
+:root[data-lang='dual'] .upload {
+  gap: 12px;
+  padding: 10px;
+}
+:root[data-lang='dual'] .upload strong {
+  font-size: 14px;
+}
+:root[data-lang='dual'] .footnote {
+  font-size: 12px;
+  line-height: 1.5;
+}
+:root[data-lang='dual'] .inline select {
+  max-width: 58%;
+}
+:root[data-lang='dual'] .tabsbar {
+  height: 61px;
+}
+:root[data-lang='dual'] .tabs {
+  gap: clamp(12px, 1.5vw, 24px);
+}
+:root[data-lang='dual'] .tabs button {
+  gap: 5px;
+  min-width: max-content;
+}
+:root[data-lang='dual'] .tabs button .pair > span:first-child {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+:root[data-lang='dual'] .tabs button .pair > span:last-child {
+  font-size: 11.5px;
+}
+:root[data-lang='dual'] .tabs button > span:not(.pair) {
+  background: #f3f6fb;
+  padding: 1px 4px;
+  border-radius: 6px;
+  align-self: flex-start;
+  margin-top: 10px;
+  font-size: 11px;
+}
+:root[data-lang='dual'] .tabs .selected > span:not(.pair) {
+  background: #e8efff;
+}
+:root[data-lang='dual'] .headline {
+  font-size: clamp(20px, 1.9vw, 28px);
+  flex-wrap: wrap;
+}
+:root[data-lang='dual'] .headline span {
+  font-size: 0.81em;
+  font-weight: 590;
+}
+.herosub {
+  flex-wrap: wrap;
+}
+.subjectLink {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  white-space: normal;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 60%;
+}
+.subjectLink:hover,
+.crumbs button:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.hero:before {
+  width: min(40%, 420px);
+}
+:root[data-lang='dual'] .journals th {
+  height: 52px;
+  line-height: 1.2;
+}
+:root[data-lang='dual'] .journals th .pair {
+  align-items: center;
+}
+:root[data-lang='dual'] .journals .tag {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.18;
+  padding: 4px 5px;
+  min-width: 58px;
+}
+:root[data-lang='dual'] .journals .tag .pair {
+  gap: 1px;
+}
+:root[data-lang='dual'] .journals .tag .pair > span:last-child {
+  font-size: 10.5px;
+}
+:root[data-lang='dual'] .metric {
+  font-size: 13.5px;
+}
+:root[data-lang='dual'] .journals th:nth-child(3) {
+  width: 11%;
+}
+:root[data-lang='dual'] .journals th:nth-child(6) {
+  width: 11%;
+}
+:root[data-lang='dual'] .journals td:nth-child(3) {
+  font-size: 12.5px;
+}
+:root[data-lang='dual'] .journals th:nth-child(5) {
+  width: 9%;
+}
+:root[data-lang='dual'] .journals th:nth-child(2) {
+  width: 9.5%;
+}
+.otherName {
+  display: block;
+  color: #5e728f;
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+.langStats {
+  background: #f4f7fd;
+  padding: 14px 16px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+.langStats p {
+  margin: 6px 0;
+  color: #2b5ca6;
+}
+.langStats small {
+  font-size: 12px;
+  color: #576e8c;
+}
+:root[data-lang='dual'] .line {
+  align-items: center;
+}
+:root[data-lang='dual'] .drawer .line .pair {
+  align-items: flex-start;
+}
+:root[data-lang='dual'] .drawer .metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 15px;
+}
+:root[data-lang='dual'] .drawer .metrics > div:nth-child(3) {
+  border-left: 0;
+}
+:root[data-lang='dual'] .buttons,
+.modalFoot,
+.feedback,
+.extlinks {
+  flex-wrap: wrap;
+}
+:root[data-lang='dual'] .modalHead h2 {
+  font-size: 17px;
+}
+:root[data-lang='dual'] #modal:not(.drawer, .wide, .compact) {
+  width: min(660px, 94vw);
+}
+:root[data-lang='dual'] .modalFoot .btn {
+  padding-inline: 12px;
+}
+:root[data-lang='dual'] .drawer .extlinks {
+  gap: 10px 19px;
+}
+.demoLang {
+  margin-bottom: 12px;
+}
+.atlasIntro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 32px;
+  background: linear-gradient(110deg, #f8fbff, #ebf3ff);
+  border-color: #d6e4fb;
+}
+.atlasIntro > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(26px, 3.4vw, 55px);
+  color: #516984;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.atlasIntro > div:first-child > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.atlasIntro strong {
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -1px;
+  color: #174ebf;
+  font-weight: 670;
+}
+.atlasIntro > .searchline {
+  margin: 0;
+  background: white;
+  flex: 1;
+  max-width: 515px;
+}
+.crumbs,
+.selectedSubject,
+.branch,
+.subjectChip,
+.domain {
+  display: flex;
+  align-items: center;
+}
+.crumbs {
+  gap: 8px;
+  padding: 22px 3px 17px;
+  color: #778aa8;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.crumbs button {
+  color: inherit;
+  white-space: normal;
+  text-align: left;
+}
+.crumbs button:last-child {
+  color: #315890;
+  font-weight: 590;
+}
+.domains {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.domains article {
+  overflow: hidden;
+  padding-bottom: 7px;
+}
+.domain,
+.branch {
+  padding: 16px 18px;
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  white-space: normal;
+  justify-content: space-between;
+  line-height: 1.42;
+  color: #1b3254;
+}
+.domain {
+  color: #235ad2;
+  padding: 19px;
+  background: #f3f7ff;
+  font-size: 16px;
+  font-weight: 650;
+}
+.domain .i:last-child {
+  margin-left: auto;
+}
+.domains article:nth-child(2) .domain {
+  color: #6a4fba;
+  background: #f5f3fe;
+}
+.domains article:nth-child(3) .domain {
+  color: #98611d;
+  background: #fcf6ed;
+}
+.domains article:nth-child(4) .domain {
+  color: #0f786b;
+  background: #eaf8f6;
+}
+.domain:hover {
+  filter: brightness(0.97);
+}
+.branch + .branch {
+  border-top: 1px solid #eef2f7;
+}
+.branch {
+  font-size: 14px;
+  font-weight: 580;
+}
+.branch .pair,
+.domain .pair,
+.atlasIntro .pair,
+.selectedSubject .pair {
+  align-items: flex-start;
+  gap: 4px;
+}
+.branch .pair > span:last-child {
+  color: #687d9b;
+  line-height: 1.38;
+  font-weight: 450;
+  font-size: 12.5px;
+}
+.branch > span:last-child {
+  color: #748bb0;
+  gap: 5px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 13px;
+}
+.branch:hover,
+.branch:focus-visible {
+  background: #f3f7ff;
+  color: #1753d2;
+}
+.branch small {
+  display: block;
+  margin-bottom: 5px;
+  color: #6d83a2;
+  font-size: 11.5px;
+}
+.atlasList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.atlasList .branch {
+  background: white;
+  border-radius: 13px;
+  border: 1px solid #dfe7f2;
+  transition: border-color 0.15s;
+}
+.atlasList .branch:hover {
+  border-color: #90b1ef;
+}
+.selectedSubject {
+  padding: 22px 27px;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.selectedSubject p {
+  margin: 9px 0 0;
+  font-size: 13px;
+  color: #647897;
+}
+.selectedSubject .buttons {
+  flex-shrink: 0;
+}
+.subjectChip {
+  background: #f4f8ff;
+  padding: 9px 22px;
+  gap: 8px;
+  font-size: 13px;
+  color: #295bc0;
+  border-bottom: 1px solid #dfe9fb;
+}
+.subjectChip button {
+  color: inherit;
+  white-space: normal;
+  text-align: left;
+}
+.subjectChip button:last-child {
+  margin-left: auto;
+}
+@media (max-width: 1290px) {
+  .online {
+    display: none;
+  }
+  #bar {
+    gap: 16px;
+  }
+  .navtail {
+    gap: 12px;
+  }
+  :root[data-lang='dual'] .formhead h2 .i {
+    display: none;
+  }
+  :root[data-lang='dual'] .hero:before {
+    width: 34%;
+  }
+  :root[data-lang='dual'] .herosub {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1140px) {
+  .atlasIntro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .atlasIntro > .searchline {
+    max-width: none;
+    flex: auto;
+  }
+  .domains {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brand > span {
+    display: none;
+  }
+  nav {
+    gap: 17px;
+  }
+  .navtail .textbtn .i {
+    display: none;
+  }
+  :root[data-lang='dual'] .metric {
+    font-size: 12px;
+  }
+  :root[data-lang='dual'] .journals td:nth-child(3) {
+    font-size: 11px;
+  }
+  :root[data-lang='dual'] .journals .tag {
+    min-width: 49px;
+  }
+  :root[data-lang='dual'] .hero:before {
+    width: 28%;
+    opacity: 0.7;
+  }
+  :root[data-lang='dual'] .journals td {
+    padding-inline: 3px;
+  }
+  :root[data-lang='dual'] .tabs {
+    gap: 12px;
+  }
+  :root[data-lang='dual'] .cardtop h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1000px) {
+  .nav .i {
+    display: none;
+  }
+  .atlasList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .selectedSubject {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 760px) {
+  .atlasIntro > div:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .domains,
+  .atlasList {
+    grid-template-columns: 1fr;
+  }
+  .atlasIntro {
+    padding: 18px;
+    gap: 14px;
+  }
+  .language button {
+    padding: 4px 7px;
+  }
+  .nav .pair {
+    align-items: center;
+  }
+  .navtail {
+    gap: 8px;
+  }
+  .online {
+    display: none;
+  }
+  .navtail .textbtn .i {
+    display: block;
+  }
+  .navtail .textbtn .pair {
+    display: none;
+  }
+  :root[data-lang='dual'] .hero:before {
+    width: 27%;
+  }
+  .subjectLink {
+    max-width: 95%;
+  }
+  :root[data-lang='dual'] .cardtop h2 {
+    font-size: 14px;
+  }
+  .cardtop .buttons {
+    gap: 5px;
+  }
+  .cardtop .btn {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .cardtop .btn .i {
+    display: none;
+  }
+  .formhead h2 {
+    font-size: 15px !important;
+  }
+  .pagebar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pageline {
+    flex-wrap: wrap;
+  }
+  .extlinks {
+    row-gap: 10px;
+  }
+}
+
+:root[data-lang='dual'] .inline select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+:root[data-lang='dual'] .inline {
+  gap: 13px;
+}
+:root[data-lang='dual'] .upload strong {
+  white-space: normal;
+  line-height: 1.4;
+}
+:root[data-lang='dual'] .upload .upIcon {
+  flex-shrink: 0;
+}
+:root[data-lang='dual'] .upload > span:last-child {
+  min-width: 0;
+}
+:root[data-lang='dual'] .upload small {
+  line-height: 1.3;
+  display: block;
+  margin-top: 4px;
+}
+:root[data-lang='dual'] .footnote {
+  font-size: 11.5px;
+}
+:root[data-lang='dual'] .footnote svg {
+  flex-shrink: 0;
+}
+:root[data-lang='dual'] .journals td:nth-child(3) {
+  font-size: 14px;
+}
+:root[data-lang='dual'] .subjectLink {
+  line-height: 1.4;
+}
+@media (min-width: 901px) and (max-width: 1130px) {
+  :root[data-lang='dual'] .upload strong {
+    font-size: 12.5px;
+  }
+  :root[data-lang='dual'] .upload {
+    padding: 10px 8px;
+    gap: 9px;
+  }
+  :root[data-lang='dual'] .footnote {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  :root[data-lang='dual'] .inline {
+    gap: 10px;
+  }
+  :root[data-lang='dual'] .inline select {
+    padding-left: 9px;
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 900px) {
+  .herosub {
+    row-gap: 4px;
+  }
+}
+
+.searchline {
+  display: flex;
+  align-items: center;
+}
+.searchline #atlasSearch {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  box-shadow: none;
+  font-size: 14px;
+  color: var(--text);
+  padding: 0 10px;
+}
+.atlasIntro > .searchline {
+  display: flex;
+}
+.subjectLink {
+  text-align: left;
+  line-height: 1.42;
+}
+:root[data-lang='dual'] .hero .herosub {
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .herosub .subjectLink {
+    width: 100%;
+  }
+  .herosub em {
+    display: none;
+  }
+}

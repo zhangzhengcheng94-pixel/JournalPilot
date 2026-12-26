@@ -1,0 +1,30 @@
+[
+  {
+    "label": "生物炭与土壤肥力",
+    "title": "Biochar amendments enhance soil carbon storage and maize yield across contrasting croplands",
+    "abstract": "Biochar can increase soil organic carbon, but its effects on crop productivity vary across sites. We compared biochar amendments with untreated controls in a three-year field experiment at six sites. We measured soil organic carbon stocks, microbial biomass, nitrogen availability and maize grain yield. Biochar increased soil carbon stocks by 12.4% and maize yield by 7.2% on average. Yield gains were larger in acidic soils with low initial fertility. Changes in microbial biomass were associated with nitrogen availability. These results highlight the importance of local soil conditions when assessing the benefits of biochar for crop production.",
+    "keywords": "Biochar; Soil organic carbon; Maize yield; Soil fertility",
+    "kind": "article"
+  },
+  {
+    "label": "大豆发酵与风味",
+    "title": "Fungal fermentation of soybean alters volatile compounds and sensory quality through changes in isoflavone metabolism",
+    "abstract": "We investigated how solid-state fermentation with Ganoderma lucidum changes the chemistry and sensory quality of soybean foods. Fermented and untreated soybean samples were compared using gas chromatography, mass spectrometry and sensory evaluation. Fermentation increased the proportion of isoflavone aglycones by 21% and altered aroma compounds. The abundance of several volatiles correlated with panel ratings of aroma, but taste scores were similar between treatments. The results identify candidate markers of flavor in fermented soybean foods.",
+    "keywords": "Food chemistry; Fermentation; Soybean; Aroma compounds; Sensory analysis",
+    "kind": "article"
+  },
+  {
+    "label": "医学影像与深度学习",
+    "title": "Deep learning for pulmonary nodule segmentation in low-dose chest CT scans",
+    "abstract": "Accurate segmentation of small lung nodules remains challenging. We trained a convolutional neural network on chest CT images and assessed its performance in an independent cohort from three hospitals. The model was compared with a U-Net baseline using manual radiology annotations as a reference standard. The mean Dice score rose from 0.77 to 0.83 with a 95% confidence interval of 0.81 to 0.85. The results support further evaluation of automated image segmentation for lung cancer screening.",
+    "keywords": "Medical imaging; CT; Deep learning; Lung cancer; Image segmentation",
+    "kind": "article"
+  },
+  {
+    "label": "电池材料综述",
+    "title": "Cathode interfaces in solid-state lithium batteries: a systematic review",
+    "abstract": "This systematic review examines how interfacial coatings influence lithium transport in solid-state battery cathodes. We searched Web of Science and Scopus for studies of oxide cathodes paired with solid electrolytes. Two reviewers independently screened the literature and included 146 studies. We evaluated heterogeneity across cell designs, coating thicknesses and cycling protocols. Reported performance gains were sensitive to electrode loading and test temperature. We identify priorities for comparable reporting of capacity retention and interfacial resistance.",
+    "keywords": "Lithium ion battery; Cathode; Solid electrolyte; Energy storage",
+    "kind": "meta"
+  }
+]

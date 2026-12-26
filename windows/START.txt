@@ -1,0 +1,22 @@
+刊向 JournalPilot 2.1.0  •  Windows 10 / 11 x64
+
+1. 把整个 ZIP 解压至本地短路径，例如 C:\Apps。不要单独移动 EXE。
+2. 双击 JournalPilot.exe。第一次加载模型需要一点时间。请保留控制台窗口。
+3. 默认浏览器会打开本机选刊页面。R 加回车重新打开页面，直接按回车退出本机服务。
+4. 请先在“数据管理”确认当前引擎。若电脑缺少微软 VC++ x64 运行库，仍可使用关键词检索。
+   如需语义检索，可从下方微软官网下载最新 x64 运行库，安装后重启刊向。
+5. 稿件默认不保存。主动保存的记录和分区表存放在 %LOCALAPPDATA%\JournalPilot。
+   分区库未随包分发。可以自行导入有权使用的数据，或按需进行联网更新。
+6. 本程序未做商业代码签名。请从项目 Releases 获取文件并核对 SHA256SUMS.txt。
+
+Extract the full ZIP to a short local folder. Start JournalPilot.exe and keep its console open.
+The app opens in your default browser on the local loopback address. Press R then Enter to reopen.
+Press Enter on an empty line to exit. A separate Python installation is unnecessary.
+Use Manage data to check the active engine. Keyword search works without the Microsoft VC++ x64
+runtime. If semantic search is unavailable, install the latest x64 runtime from Microsoft and restart.
+Manually saved records and optional ranking data are in %LOCALAPPDATA%\JournalPilot.
+No private rankings ship in this ZIP. Import an authorized table or opt in to a data update.
+These binaries are unsigned. Verify their SHA-256 against the project release before running.
+
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases

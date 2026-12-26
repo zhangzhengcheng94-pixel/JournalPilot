@@ -1,0 +1,379 @@
+[
+  {
+    "field": "F33",
+    "zh": {
+      "title": "城市公共交通与就业可达性",
+      "abstract": "地铁延时运营能让更多人到达工作地点吗？我们比较六座城市的公共交通时刻表和通勤调查，测量夜班职工在四十五分钟内可到达的工作岗位。新增晚班列车主要改善了外围社区的就业可达性。",
+      "keywords": "公共交通,城市规划,就业可达性"
+    },
+    "en": {
+      "title": "Public transit and access to jobs in growing cities",
+      "abstract": "Do later trains help residents reach work? We combined transit schedules with commuting surveys across six cities. We estimated how many jobs night workers could reach within 45 minutes by public transport. Extending evening rail services improved job accessibility most in outlying neighborhoods.",
+      "keywords": "Public transit,Urban planning,Job accessibility"
+    }
+  },
+  {
+    "field": "F12",
+    "zh": {
+      "title": "现代小说中不可靠叙事者的声音",
+      "abstract": "通过文本细读和叙事学分析，我们比较三部现代小说中视角转换对读者判断的影响。叙事者对自身言论的修正推动了情节发展，反例揭示了这一解读的局限。",
+      "keywords": "现代小说,文学批评,叙事学"
+    },
+    "en": {
+      "title": "The voice of the unreliable narrator in modern fiction",
+      "abstract": "Through close reading and narrative theory, we compare shifts in perspective in three modern novels. Corrections made by unreliable narrators invite readers to question earlier scenes and reshape the plot. An alternative reading identifies the limits of this interpretation.",
+      "keywords": "Modern fiction,Literary criticism,Narratology"
+    }
+  },
+  {
+    "field": "F33",
+    "zh": {
+      "title": "跨境数据流动中的隐私权与司法救济",
+      "abstract": "比较不同法院的判例与数据保护法规，考察个人信息跨境流动时的举证责任。对例外条款的分析揭示了隐私权救济范围的差异。",
+      "keywords": "隐私权,数据保护,国际法"
+    },
+    "en": {
+      "title": "Privacy rights and judicial remedies in cross-border data transfers",
+      "abstract": "We compare case law and data protection statutes across jurisdictions to examine the burden of proof in cross-border transfers of personal information. Judicial interpretations of statutory exceptions yield different remedies for violations of privacy rights.",
+      "keywords": "Privacy rights,Data protection,International law"
+    }
+  },
+  {
+    "field": "F17",
+    "zh": {
+      "title": "面向低资源语言的神经机器翻译",
+      "abstract": "我们在四种语言上比较多语模型和双语机器翻译基线。人工评估显示，共享分词词表改善了罕见词的翻译，但对长句语序的帮助有限。",
+      "keywords": "自然语言处理,机器翻译,语言模型"
+    },
+    "en": {
+      "title": "Neural machine translation for low-resource languages",
+      "abstract": "We compare multilingual neural translation models with bilingual baselines for four low-resource languages. Human evaluation finds that shared vocabularies improve the translation of rare words but provide little benefit for word order in longer sentences.",
+      "keywords": "Natural language processing,Machine translation,Language models"
+    }
+  },
+  {
+    "field": "F27",
+    "zh": {
+      "title": "心力衰竭患者出院后的再入院风险",
+      "abstract": "我们分析多中心心力衰竭队列中的出院记录，比较两种风险评分对三十天内再入院的预测表现。独立队列的外部验证显示，两种评分在老年患者中都低估了风险。",
+      "keywords": "心力衰竭,心血管,再入院"
+    },
+    "en": {
+      "title": "Readmission after discharge for heart failure",
+      "abstract": "We compared two clinical risk scores for 30-day readmission after discharge in a multicenter cohort of patients with heart failure. External validation in an independent cohort showed that both scores underestimated readmission risk in older adults.",
+      "keywords": "Heart failure,Cardiology,Readmission"
+    }
+  },
+  {
+    "field": "F26",
+    "zh": {
+      "title": "稀疏图的着色上界与极值构造",
+      "abstract": "在限制顶点度数和小圈的条件下，我们证明了稀疏图染色数的上界。一个极值构造给出等号成立的特例，并推广已有定理。",
+      "keywords": "图论,组合数学,图着色"
+    },
+    "en": {
+      "title": "Sharp bounds on the chromatic number of sparse graphs",
+      "abstract": "We prove an upper bound on the chromatic number of sparse graphs under constraints on vertex degrees and short cycles. An extremal construction gives a sharp example and extends an existing theorem on graph coloring.",
+      "keywords": "Graph theory,Combinatorics,Graph coloring"
+    }
+  },
+  {
+    "field": "F20",
+    "zh": {
+      "title": "货币政策冲击与银行信贷供给",
+      "abstract": "我们结合利率公告和银行资产负债表，估计货币政策收紧对企业贷款供给的影响。与高流动性银行相比，流动性较低的银行缩减了更多信贷。",
+      "keywords": "货币政策,银行信贷,利率"
+    },
+    "en": {
+      "title": "Monetary policy shocks and bank lending",
+      "abstract": "We combine interest rate announcements with bank balance sheets to estimate the effect of monetary tightening on corporate lending. Banks with less liquid assets reduced loan supply more than banks with large liquidity buffers after monetary policy shocks.",
+      "keywords": "Monetary policy,Bank lending,Interest rates"
+    }
+  },
+  {
+    "field": "F22",
+    "zh": {
+      "title": "地震荷载下钢筋混凝土桥梁的损伤评估",
+      "abstract": "我们比较有限元模拟和振动台试验中的桥墩位移，评估地震下不同配筋方案的损伤。独立测试确认加密箍筋能减小残余位移。",
+      "keywords": "地震工程,桥梁,混凝土"
+    },
+    "en": {
+      "title": "Seismic damage assessment of reinforced concrete bridges",
+      "abstract": "We compare finite element simulations with shaking table tests of reinforced concrete bridge piers under earthquake loading. Independent tests confirm that closer spacing of transverse reinforcement reduces residual displacement and limits seismic damage.",
+      "keywords": "Earthquake engineering,Bridges,Reinforced concrete"
+    }
+  },
+  {
+    "field": "F31",
+    "zh": {
+      "title": "系外行星大气的透射光谱",
+      "abstract": "我们利用多次凌星观测重建系外行星的透射光谱。水分子吸收特征在不同时段保持一致，云层高度仍是主要不确定性来源。",
+      "keywords": "系外行星,天体物理,光谱"
+    },
+    "en": {
+      "title": "Transmission spectra of exoplanet atmospheres",
+      "abstract": "We reconstruct a transmission spectrum from repeated transit observations of a warm exoplanet. Water absorption features persist across observing epochs, whereas cloud altitude remains the dominant source of uncertainty in atmospheric retrievals.",
+      "keywords": "Exoplanets,Astrophysics,Transit spectroscopy"
+    }
+  },
+  {
+    "field": "F32",
+    "zh": {
+      "title": "青少年睡眠与情绪调节的纵向研究",
+      "abstract": "在两年随访中，我们比较青少年的睡眠日志和情绪调节量表。较大的入睡时间波动与次日焦虑评分较高相关，不能据此推断因果关系。",
+      "keywords": "青少年,睡眠,情绪调节"
+    },
+    "en": {
+      "title": "Sleep and emotion regulation during adolescence",
+      "abstract": "We followed adolescents for two years and compared daily sleep diaries with measures of emotion regulation. Greater variation in sleep timing was associated with higher anxiety scores the following day. The observational design limits causal interpretation.",
+      "keywords": "Adolescence,Sleep,Emotion regulation"
+    }
+  },
+  {
+    "field": "F14",
+    "zh": {
+      "title": "品牌信任与消费者重复购买",
+      "abstract": "我们将消费者问卷与电商平台的购买记录匹配，研究品牌信任与重复购买的关系。不同产品类别的关联强度存在差异。",
+      "keywords": "市场营销,消费者行为,品牌"
+    },
+    "en": {
+      "title": "Brand trust and repeat purchases in online retail",
+      "abstract": "We link customer surveys to transaction records from online retailers to examine the association between brand trust and repeat purchases. The relationship varies across product categories and is stronger for products that customers buy frequently.",
+      "keywords": "Marketing,Consumer behavior,Brand trust"
+    }
+  },
+  {
+    "field": "F18",
+    "zh": {
+      "title": "随机需求下的车辆路径优化",
+      "abstract": "我们提出一个两阶段随机规划模型，在配送需求不确定时优化车辆路径。与固定路径基准相比，模型在独立测试中降低了平均配送成本。",
+      "keywords": "运筹学,路径优化,物流"
+    },
+    "en": {
+      "title": "Vehicle routing under uncertain demand",
+      "abstract": "We formulate a two-stage stochastic optimization model for vehicle routing under uncertain demand. Compared with fixed routes, the model reduced average delivery costs in independent tests across distribution networks with different customer densities.",
+      "keywords": "Operations research,Vehicle routing,Logistics"
+    }
+  },
+  {
+    "field": "F21",
+    "zh": {
+      "title": "分布式光伏与电网储能调度",
+      "abstract": "我们用逐小时负荷与发电数据比较三种储能调度策略。光伏发电占比较高时，基于预测的调度减少了傍晚的峰值负荷。",
+      "keywords": "光伏,储能,电力系统"
+    },
+    "en": {
+      "title": "Battery dispatch in grids with distributed solar power",
+      "abstract": "Using hourly demand and generation data, we compared three battery dispatch strategies in distribution grids. Forecast-based scheduling reduced evening peak demand most in grids with a high share of distributed solar generation.",
+      "keywords": "Photovoltaics,Energy storage,Power systems"
+    }
+  },
+  {
+    "field": "F25",
+    "zh": {
+      "title": "复合材料疲劳裂纹的扩展规律",
+      "abstract": "我们测量循环载荷下不同纤维取向复合材料的裂纹扩展速率，并结合断口形貌解释疲劳寿命的差异。",
+      "keywords": "复合材料,疲劳,断裂力学"
+    },
+    "en": {
+      "title": "Fatigue crack growth in fiber composites",
+      "abstract": "We measured fatigue crack growth under cyclic loading in composites with different fiber orientations. Fracture surface observations revealed changes in crack paths that accounted for much of the variation in fatigue life across specimens.",
+      "keywords": "Composites,Fatigue,Fracture mechanics"
+    }
+  },
+  {
+    "field": "F15",
+    "zh": {
+      "title": "膜分离过程中的流动与传质",
+      "abstract": "比较不同流道几何形状下膜分离过程的压降与传质系数。弯曲流道在低流速下提高了分离效率。",
+      "keywords": "膜分离,化学工程,传质"
+    },
+    "en": {
+      "title": "Flow and mass transfer in membrane separation",
+      "abstract": "We compared pressure loss and mass transfer coefficients in membrane modules with different channel geometries. Curved channels improved separation efficiency at low flow rates, with a modest increase in pressure loss across the module.",
+      "keywords": "Membrane separation,Chemical engineering,Mass transfer"
+    }
+  },
+  {
+    "field": "F16",
+    "zh": {
+      "title": "电化学催化剂的界面电荷转移",
+      "abstract": "我们结合电化学阻抗谱和光谱测量分析催化剂界面的电荷转移。改变电解质组成后，反应速率和界面电容同步变化。",
+      "keywords": "电化学,电催化,光谱"
+    },
+    "en": {
+      "title": "Interfacial charge transfer in electrocatalysis",
+      "abstract": "We combined electrochemical impedance spectroscopy with optical measurements to examine interfacial charge transfer in electrocatalysts. Reaction rates and interfacial capacitance varied together when the composition of the electrolyte changed.",
+      "keywords": "Electrochemistry,Electrocatalysis,Spectroscopy"
+    }
+  },
+  {
+    "field": "F19",
+    "zh": {
+      "title": "山区极端降水与滑坡分布",
+      "abstract": "我们整合多年降水观测与卫星影像，分析山区滑坡发生的空间格局。连续降雨天数比单日峰值更能解释滑坡分布。",
+      "keywords": "山地灾害,滑坡,降水"
+    },
+    "en": {
+      "title": "Extreme rainfall and landslide occurrence in mountain regions",
+      "abstract": "We combine multiyear precipitation records with satellite imagery to map landslides in mountain regions. The duration of rainfall explained spatial differences in landslide occurrence better than peak daily precipitation.",
+      "keywords": "Geomorphology,Landslides,Precipitation"
+    }
+  },
+  {
+    "field": "F23",
+    "zh": {
+      "title": "城市河流的微塑料污染",
+      "abstract": "我们测定六条城市河流的水体和沉积物中的微塑料丰度。暴雨后入河口附近颗粒数量增加，上游背景点变化较小。",
+      "keywords": "微塑料,河流污染,环境监测"
+    },
+    "en": {
+      "title": "Microplastic pollution in urban rivers",
+      "abstract": "We measured the abundance of microplastics in water and sediments from six urban rivers. Particle counts rose near stormwater outlets after heavy rainfall but changed little at upstream reference sites.",
+      "keywords": "Microplastics,River pollution,Environmental monitoring"
+    }
+  },
+  {
+    "field": "F11",
+    "zh": {
+      "title": "生物炭与旱地土壤有机碳储量",
+      "abstract": "我们比较六处田间试验中生物炭与对照处理的土壤有机碳及玉米产量。低肥力土壤的产量响应较强。",
+      "keywords": "生物炭,土壤有机碳,玉米产量"
+    },
+    "en": {
+      "title": "Biochar and soil organic carbon storage in croplands",
+      "abstract": "We compared soil organic carbon stocks and maize yield between biochar treatments and untreated controls at six field sites. Yield responses were larger in soils with low initial fertility.",
+      "keywords": "Biochar,Soil organic carbon,Maize yield"
+    }
+  },
+  {
+    "field": "F13",
+    "zh": {
+      "title": "单细胞转录组中的细胞衰老特征",
+      "abstract": "我们比较不同年龄组的单细胞基因表达图谱。细胞组成的变化解释了部分与衰老相关的转录差异，部分信号仍具有细胞类型特异性。",
+      "keywords": "单细胞,基因表达,衰老"
+    },
+    "en": {
+      "title": "Cellular aging in single-cell transcriptomes",
+      "abstract": "We compared single-cell gene expression profiles across age groups. Differences in cell composition accounted for some age-associated changes in transcription, whereas other signals remained specific to individual cell types.",
+      "keywords": "Single cell,Gene expression,Aging"
+    }
+  },
+  {
+    "field": "F24",
+    "zh": {
+      "title": "老年人免疫细胞组成的年龄差异",
+      "abstract": "我们在两个独立队列中分析老年人外周血的免疫细胞组成。不同年龄组的记忆性淋巴细胞比例存在差异。",
+      "keywords": "免疫学,淋巴细胞,衰老"
+    },
+    "en": {
+      "title": "Age patterns in immune cell composition",
+      "abstract": "We compared the composition of circulating immune cells among older adults in two independent cohorts. The relative abundance of memory lymphocytes differed between age groups in both cohorts.",
+      "keywords": "Immunology,Lymphocytes,Aging"
+    }
+  },
+  {
+    "field": "F28",
+    "zh": {
+      "title": "工作记忆负荷下的脑网络活动",
+      "abstract": "我们利用功能磁共振比较不同工作记忆负荷下的脑区活动。随着任务难度增加，额顶网络的功能连接发生变化。",
+      "keywords": "认知神经科学,工作记忆,功能磁共振"
+    },
+    "en": {
+      "title": "Brain network activity during working memory tasks",
+      "abstract": "We used functional MRI to compare brain activity under different working memory loads. Increasing task difficulty was associated with changes in functional connectivity within the frontoparietal network.",
+      "keywords": "Cognitive neuroscience,Working memory,Functional MRI"
+    }
+  },
+  {
+    "field": "F29",
+    "zh": {
+      "title": "护士交接班与患者安全",
+      "abstract": "我们通过访谈分析护士如何在交接班时沟通患者安全风险。对多个病区的比较显示，夜班护士对未决事项的记录方式存在差异。",
+      "keywords": "护理,护士,患者安全"
+    },
+    "en": {
+      "title": "Nursing handovers and patient safety",
+      "abstract": "We interviewed nurses about how they communicate patient safety concerns during shift handovers. A thematic analysis across hospital wards identified differences in how night nurses documented unresolved issues.",
+      "keywords": "Nursing,Handover,Patient safety"
+    }
+  },
+  {
+    "field": "F30",
+    "zh": {
+      "title": "药代动力学模型的外部验证",
+      "abstract": "我们用独立队列比较群体药代动力学模型的浓度预测误差。加入肾功能指标后，模型在老年患者中的偏差减小。",
+      "keywords": "药代动力学,药理学,外部验证"
+    },
+    "en": {
+      "title": "External validation of pharmacokinetic models",
+      "abstract": "We compared concentration prediction errors of population pharmacokinetic models in an independent cohort. Including a measure of renal function reduced systematic prediction bias among older patients.",
+      "keywords": "Pharmacokinetics,Clinical pharmacology,External validation"
+    }
+  },
+  {
+    "field": "F34",
+    "zh": {
+      "title": "老年犬骨关节炎与活动能力",
+      "abstract": "我们比较患有骨关节炎的老年犬与年龄匹配对照犬的步态记录。关节功能评分较低的犬每天行走时间较短。",
+      "keywords": "兽医学,犬,骨关节炎"
+    },
+    "en": {
+      "title": "Osteoarthritis and mobility in older dogs",
+      "abstract": "We compared gait records from older dogs with osteoarthritis and age-matched controls. Dogs with poorer joint function spent less time walking on a typical day according to activity monitors.",
+      "keywords": "Veterinary medicine,Canine,Osteoarthritis"
+    }
+  },
+  {
+    "field": "F35",
+    "zh": {
+      "title": "儿童龋齿与口腔健康差异",
+      "abstract": "我们将学校牙科检查与家庭调查结合，分析儿童龋齿患病率。接受预防性口腔保健较少的社区有更多未治疗龋齿。",
+      "keywords": "龋齿,口腔健康,儿童牙科"
+    },
+    "en": {
+      "title": "Dental caries and oral health disparities in children",
+      "abstract": "We combined school dental examinations with household surveys to examine caries prevalence in children. Untreated dental caries were more common in communities with limited access to preventive oral care.",
+      "keywords": "Dental caries,Oral health,Pediatric dentistry"
+    }
+  },
+  {
+    "field": "F36",
+    "zh": {
+      "title": "卒中康复中的步态和平衡训练",
+      "abstract": "我们比较卒中患者在物理治疗前后的步态和平衡评分。持续接受康复治疗的患者在随访时保持了部分步速改善。",
+      "keywords": "物理治疗,卒中康复,步态"
+    },
+    "en": {
+      "title": "Gait and balance training in stroke rehabilitation",
+      "abstract": "We compared gait speed and balance before and after physical therapy in people recovering from stroke. Participants who continued rehabilitation retained some of the gains in walking speed at follow-up.",
+      "keywords": "Physical therapy,Stroke rehabilitation,Gait"
+    }
+  },
+  {
+    "field": "F33",
+    "zh": {
+      "title": "课堂反馈与中学生学习动机",
+      "abstract": "比较教师反馈与同伴反馈对中学生学习动机的影响。课堂观察和学生访谈表明，具体的反馈与更持久的参与有关。",
+      "keywords": "教育心理学,课堂教学,学习动机"
+    },
+    "en": {
+      "title": "Classroom feedback and student motivation",
+      "abstract": "We compare teacher feedback and peer feedback in secondary school classrooms. Observations and student interviews suggest that specific feedback is associated with sustained engagement in learning tasks.",
+      "keywords": "Educational psychology,Teaching,Student motivation"
+    }
+  },
+  {
+    "field": "F12",
+    "zh": {
+      "title": "博物馆音乐档案与城市文化记忆",
+      "abstract": "通过分析演出节目单与口述史，考察博物馆收藏如何塑造城市音乐史的叙述。私人档案提供了不同于公共记录的视角。",
+      "keywords": "博物馆,音乐史,文化遗产"
+    },
+    "en": {
+      "title": "Music archives and urban memory in museums",
+      "abstract": "We examine how museum collections shape narratives of urban music history through concert programs and oral histories. Private archives provide a different perspective on performance traditions from that of public records.",
+      "keywords": "Museum studies,Music history,Cultural heritage"
+    }
+  }
+]

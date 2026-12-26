@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fc" />
+    <title>刊向 · JournalPilot</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bilingual.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header><div id="bar"></div></header>
+    <main id="main">
+      <div class="loading"><img src="logo.svg" alt="" />正在载入本地期刊库 · Loading local journals…</div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <input hidden type="file" id="file" accept=".txt,.pdf,.docx,.md" />
+    <input hidden type="file" id="sheet" accept=".xlsx,.csv" />
+  </body>
+</html>

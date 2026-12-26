@@ -1,0 +1,284 @@
+人工智能 artificial intelligence
+深度学习 deep learning
+机器学习 machine learning
+计算机视觉 computer vision
+图像分割 image segmentation
+目标检测 object detection
+图神经网络 graph neural network
+神经网络 neural networks
+语言模型 language models
+自然语言处理 natural language processing
+机器翻译 machine translation
+强化学习 reinforcement learning
+推荐系统 recommender systems
+软件工程 software engineering
+云计算 cloud computing
+物联网 internet of things
+机器人 robotics
+无线通信 wireless communications
+通信网络 communication networks
+网络安全 cybersecurity
+虚拟现实 virtual reality
+人机交互 human computer interaction
+知识图谱 knowledge graphs
+交通拥堵 traffic congestion
+城市轨道交通 urban rail transit
+公共交通 public transport transit
+城市交通 urban transportation
+电动汽车 electric vehicles
+自动驾驶 autonomous driving
+城市规划 urban planning
+城市热岛 urban heat island
+建筑设计 architectural design
+结构工程 structural engineering
+桥梁 bridge
+地震 seismic earthquake
+混凝土 concrete
+建筑节能 building energy efficiency
+复合材料 composite materials
+机械工程 mechanical engineering
+航空航天 aerospace
+电力系统 power systems
+风力发电 wind power
+太阳能 solar energy
+光伏 photovoltaic
+钙钛矿 perovskite
+锂离子电池 lithium ion battery
+锂电池 lithium battery
+电极 electrode
+储能 energy storage
+碳排放 carbon emissions
+可再生能源 renewable energy
+氢能 hydrogen energy
+燃料电池 fuel cell
+催化剂 catalyst
+催化 catalysis
+膜分离 membrane separation
+废水 wastewater
+色谱 chromatography
+质谱 mass spectrometry
+光谱 spectroscopy
+纳米材料 nanomaterials
+石墨烯 graphene
+金属有机框架 metal organic frameworks
+聚合物 polymer
+高分子 polymer
+量子 quantum
+凝聚态 condensed matter
+半导体 semiconductor
+光子 photonics
+超导 superconductivity
+黑洞 black hole
+星系 galaxy
+引力波 gravitational waves
+系外行星 exoplanets
+偏微分方程 partial differential equations
+有限元 finite element
+微分方程 differential equations
+数值分析 numerical analysis
+随机过程 stochastic processes
+贝叶斯 Bayesian
+拓扑 topology
+组合数学 combinatorics
+图论 graph theory
+代数几何 algebraic geometry
+最优化 optimization
+整数规划 integer programming
+优化算法 optimization algorithms
+多目标 multiobjective
+决策分析 decision analysis
+运筹学 operations research
+供应链 supply chain
+物流 logistics
+路径优化 vehicle routing
+遥感 remote sensing
+地理信息 geographic information
+水文 hydrology
+滑坡 landslides
+降水 precipitation
+气候变化 climate change
+全球变暖 global warming
+气溶胶 aerosol
+海洋 ocean
+生态系统 ecosystem
+生物多样性 biodiversity
+空气污染 air pollution
+大气污染 air pollution
+微塑料 microplastics
+重金属 heavy metals
+土壤 soil
+生物炭 biochar
+水稻 rice
+玉米 maize
+产量 yield
+农作物 crop
+根际 rhizosphere
+施肥 fertilizer
+有机碳 organic carbon
+植物 plant
+发酵 fermentation
+代谢组学 metabolomics
+蛋白质组学 proteomics
+转录组 transcriptomics
+微生物群落 microbial communities
+微生物 microbial
+真菌 fungi
+食物 food
+食品 food
+风味 flavor
+茶叶 tea
+大豆 soybean
+药用植物 medicinal plants
+中医药 traditional chinese medicine
+中药 herbal medicine
+生物医学工程 biomedical engineering
+生物材料 biomaterials
+细胞 cell
+蛋白质 protein
+单细胞 single cell
+基因表达 gene expression
+信号通路 signaling pathway
+遗传学 genetics
+免疫 immunology
+药代动力学 pharmacokinetics
+药物递送 drug delivery
+药物安全 drug safety
+神经科学 neuroscience
+认知神经 cognitive neuroscience
+脑电 electroencephalography
+功能磁共振 functional MRI
+工作记忆 working memory
+海马 hippocampus
+卒中 stroke
+脑梗死 ischemic stroke
+糖尿病 diabetes
+高血压 hypertension
+肿瘤 tumor cancer
+肺癌 lung cancer
+乳腺癌 breast cancer
+心血管 cardiovascular
+心力衰竭 heart failure
+医学影像 medical imaging
+磁共振 MRI
+超声 ultrasound
+康复 rehabilitation
+物理治疗 physical therapy
+运动损伤 sports injury
+随机对照 randomized controlled trial
+临床试验 clinical trial
+荟萃分析 meta analysis
+系统综述 systematic review
+流行病学 epidemiology
+公共卫生 public health
+护士 nurses
+护理 nursing
+患者安全 patient safety
+牙周 periodontal
+口腔健康 oral health
+正畸 orthodontics
+龋齿 dental caries
+种植牙 dental implants
+兽医 veterinary
+奶牛 dairy cattle
+犬 canine dog
+猫 feline cat
+抑郁 depression
+焦虑 anxiety
+睡眠 sleep
+情绪调节 emotion regulation
+心理健康 mental health
+心理学 psychology
+青少年 adolescents
+儿童 children
+学习动机 learning motivation
+课堂教学 classroom teaching
+学习成效 learning outcomes
+在线学习 online learning
+教育技术 educational technology
+高等教育 higher education
+教师 teacher education
+学生 student
+教育 education
+教育公平 educational equity
+社会学 sociology
+性别 gender
+社会资本 social capital
+社会网络 social networks
+社交媒体 social media
+新闻 journalism
+传播学 communication
+公共管理 public administration
+公共政策 public policy
+政治学 political science
+国际关系 international relations
+国际法 international law
+法学 law legal
+法律 law legal
+法院 court
+民法 civil law
+刑法 criminal law
+宪法 constitutional law
+判例 case law
+司法 judicial
+著作权 copyright
+知识产权 intellectual property
+个人信息保护 personal data protection
+隐私 privacy
+数据保护 data protection
+平台治理 platform governance
+劳动法 labor law
+伦理 ethics
+哲学 philosophy
+宗教 religion
+历史 history
+档案 archives
+古代 ancient
+考古 archaeology
+博物馆 museum
+文化遗产 cultural heritage
+文学 literature literary
+叙事 narrative
+小说 novel fiction
+诗歌 poetry
+诗学 poetics
+翻译 translation
+语言学 linguistics
+方言 dialect
+语音 phonetics
+语料库 corpus
+二语习得 second language acquisition
+艺术 art
+音乐 music
+电影 film cinema
+美学 aesthetics
+绘画 painting
+戏剧 theatre
+设计 design
+宏观经济 macroeconomics
+计量经济 econometrics
+货币政策 monetary policy
+利率 interest rates
+通胀 inflation
+金融市场 financial markets
+金融风险 financial risk
+股票 stock
+银行 banking
+就业 employment
+劳动力 labor
+收入不平等 income inequality
+经济增长 economic growth
+国际贸易 international trade
+双重差分 difference in differences
+公司治理 corporate governance
+信息披露 disclosure
+会计 accounting
+审计 auditing
+消费者 consumer
+营销 marketing
+品牌 brand
+创新 innovation
+组织行为 organizational behavior
+工作满意度 job satisfaction
+人力资源 human resource management
+旅游 tourism
+酒店 hospitality
