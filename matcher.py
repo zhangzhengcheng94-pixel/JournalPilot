@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 
 import semantic
+from evidence import Evidence, sample
 from catalog import HOME, ROOT, STAMP, merge, read
 from manuscript import indicators, infer
 
@@ -154,7 +155,6 @@ def grams(s):
         "关系",
         "技术",
         "科学",
-        "技术",
         "中国",
         "杂志",
         "学报",
@@ -162,12 +162,10 @@ def grams(s):
         "应用",
         "国际",
         "大学",
-        "科学",
         "变化",
         "教育部",
         "探讨",
         "试验",
-        "应用",
         "效应",
         "视角",
         "创新性",
@@ -225,7 +223,9 @@ def choose(cats, weights, domain=""):
 
 
 def stats(history, jid):
-    rows = [a for a in history if a["id"] == jid and a["status"] in ("accepted", "desk", "rejected")]
+    rows = [
+        a for a in history if a["id"] == jid and a["status"] in ("accepted", "desk", "rejected")
+    ]
     n = len(rows)
     wins = sum(a["status"] == "accepted" for a in rows)
     result = {"n": n, "wins": wins}
@@ -242,6 +242,26 @@ def stats(history, jid):
     return result
 
 
+def evidence_terms(text):
+    return set(tokens(text)) | grams(text)
+
+
+def combine(topical, venue, articles, publication, volume):
+    """Use title support conservatively. Never penalize an absent paper sample."""
+    support = sum(row["strength"] * w for row, w in zip(articles, [1.0, 0.5, 0.25]))
+    name = max(0.0, venue - 0.32)
+    # Capped, diminishing support for established publishing activity. It
+    # cannot create a candidate or compensate for a complete lack of topical fit.
+    activity = min(1.0, math.log1p(volume) / 9) * min(1.0, topical / 0.65)
+    return (
+        topical
+        + 1.5 * name
+        + 0.75 * min(1.0, support)
+        + min(1.0, publication) * 1.2
+        + activity * 0.35
+    )
+
+
 class Engine:
     def __init__(self, ranks=None, local=None, updates=None):
         self.semantic = semantic.index()
@@ -251,6 +271,7 @@ class Engine:
         self.local = local if local is not None else read(HOME / "custom.json.gz", [])
         self.ranks = ranks if ranks is not None else read(HOME / "ranks.json.gz", {})
         self.cat, self.aliases, skipped = merge(self.data, self.ranks, self.local, self.updates)
+        self.evidence = Evidence(self.cat, self.updates, evidence_terms, bool(self.semantic))
         self.topics = self.data["topics"]
         self.subjects = read(ROOT / "data/subjects.json.gz")
         self.facets = defaultdict(set)
@@ -265,6 +286,7 @@ class Engine:
         self.index = defaultdict(list)
         self.names = defaultdict(list)
         self.members = defaultdict(list)
+        self.publications = {}
         self.df = Counter()
         for tid, (name, sub, field, kws) in self.topics.items():
             profile = {}
@@ -281,12 +303,15 @@ class Engine:
             r.setdefault("langs", [0, 0])
             r.setdefault("aliases", [])
             r["topics"] = list(r["topics"]) + [
-                pair for pair in r.get("otherTopics", []) if pair[0] not in {k for k, n in r["topics"]}
+                pair
+                for pair in r.get("otherTopics", [])
+                if pair[0] not in {k for k, n in r["topics"]}
             ]
             r["subject"] = next((k for k, n in r["topics"] if k in self.subjects), None)
             for i, (tid, n) in enumerate(r["topics"]):
                 if tid in self.topics:
                     self.facets[tid].add(jid)
+                    self.publications[jid, tid] = n
                     share = min(1, math.sqrt(n / max(r.get("works", 1) * 0.27, 1)))
                     self.members[tid].append((jid, (0.4 + 0.6 * share) / (1 + 0.058 * i)))
             title = features(r["name"] + " " + r.get("keywords", ""))
@@ -343,7 +368,9 @@ class Engine:
             for heading, *_ in record["small"]:
                 split = re.search("[一-龥]", heading)
                 if split:
-                    category_labels[heading[: split.start()].strip()] = heading[split.start() :].strip()
+                    category_labels[heading[: split.start()].strip()] = heading[
+                        split.start() :
+                    ].strip()
         self.meta = dict(
             categoryLabels=category_labels,
             zhNames=sum(bool(han(r["name"] + "".join(r["aliases"]))) for r in self.cat.values()),
@@ -358,6 +385,10 @@ class Engine:
             scie=sum(int(r["scie"]) for r in self.cat.values()),
             profiled=sum(bool(r["topics"]) for r in self.cat.values()),
             topicCount=len(self.topics),
+            titleRows=len(sample()),
+            titleSources=len(self.evidence.by_source),
+            titleVectors=self.evidence.titles is not None,
+            venueVectors=self.evidence.names is not None,
             papers=sum(map(len, self.papers.values())),
             samples=len(self.papers),
             custom=len(self.local),
@@ -436,7 +467,16 @@ class Engine:
                 ("T10141", "T10140", "T10750", "T12489"),
             ),
             (
-                {"soil", "agriculture", "grain", "paddy", "rice", "maize", "rhizosphere", "microbe"},
+                {
+                    "soil",
+                    "agriculture",
+                    "grain",
+                    "paddy",
+                    "rice",
+                    "maize",
+                    "rhizosphere",
+                    "microbe",
+                },
                 {"biochar", "fertilizer", "amendment", "tillage"},
                 ("T10004", "T12294", "T12792", "T12310"),
             ),
@@ -459,9 +499,11 @@ class Engine:
                 )
                 if strength >= 0.105:
                     rel[tid] = strength
+        vector = None
         semantic_scores = {}
         if self.semantic and doc.get("semantic", True):
-            semantic_scores = self.semantic.nearest(title, abstract, keywords)
+            vector = self.semantic.embed(title, abstract, keywords)
+            semantic_scores = self.semantic.closest_topics(vector)
         if not weights and not semantic_scores:
             raise ValueError("没有识别到相关学科，请核对稿件内容并补全关键词")
         if semantic_scores:
@@ -470,7 +512,8 @@ class Engine:
             if chinese:
                 share = max(0.62, share) if len(tokens(text)) < 10 else 0.56
             normal = {
-                k: max(0, (v - 0.27) / max(0.16, top - 0.27)) ** 2 for k, v in semantic_scores.items()
+                k: max(0, (v - 0.27) / max(0.16, top - 0.27)) ** 2
+                for k, v in semantic_scores.items()
             }
             combined = {
                 t: (1 - share) * rel.get(t, 0) + share * normal.get(t, 0)
@@ -485,6 +528,9 @@ class Engine:
             chars=len(han(abstract)),
             terms=[w for w in weights if " " not in w][:10],
             raw=len(raw),
+            anchors=set(t for t in topterms(raw)[:90] if len(t) > 2 or han(t))
+            | set(tokens(title + " " + keywords)),
+            vector=vector,
             weights=weights,
             rel=rel,
             evidence=evidence,
@@ -494,6 +540,7 @@ class Engine:
     def rank(self, doc, personal):
         q = self.query(doc)
         rel, weights = q["rel"], q["weights"]
+        venues, articles = self.evidence.search(q["vector"], doc, q["anchors"])
         matched = defaultdict(list)
         direct = Counter()
         words = defaultdict(set)
@@ -506,7 +553,7 @@ class Engine:
                 words[jid].update(k.split())
         reviews = q["kind"] in ("review", "meta")
         raw = {}
-        for jid in sorted(set(matched) | set(direct)):
+        for jid in sorted(set(matched) | set(direct) | set(articles)):
             r = self.cat[jid]
             if not reviews and (
                 r["review"]
@@ -522,15 +569,22 @@ class Engine:
             if (
                 len(terms) < 2
                 and direct[jid] < 2.6
+                and jid not in articles
+                and not (entries and venues.get(jid, 0) >= 0.42)
                 and not (q["semantic"] and entries and entries[0][0] > 0.265)
             ):
                 continue
             affinity = sum(pair[0] * w for pair, w in zip(entries, [1, 0.49, 0.32, 0.18, 0.12]))
             name = min(0.44, direct[jid] * 0.061)
-            if r["name"].lower().strip() in weights and self.df.get(r["name"].lower().strip(), 0) < 20:
+            if (
+                r["name"].lower().strip() in weights
+                and self.df.get(r["name"].lower().strip(), 0) < 20
+            ):
                 name += 0.25
             support = (
-                0.80 + 0.20 * min(1, math.log1p(r.get("works", 0)) / math.log(15001)) if entries else 1
+                0.80 + 0.20 * min(1, math.log1p(r.get("works", 0)) / math.log(15001))
+                if entries
+                else 1
             )
             score = affinity * support + name * 0.82 + min(0.30, 0.033 * len(terms))
             # Reduce influence of supplemental sources with no recent publication evidence.
@@ -538,14 +592,32 @@ class Engine:
                 score *= 0.59
             if reviews and r["review"]:
                 score *= 1.07
-            if score > 0.22:
+            publication = max(
+                (rel[tid] * math.log1p(self.publications[jid, tid]) / 8 for _, tid in entries),
+                default=0,
+            )
+            # A single title can support a topic but cannot establish a journal's scope on its own.
+            support_rows = articles.get(jid, [])
+            if q["vector"] is not None:
+                score = combine(
+                    score, venues.get(jid, 0), support_rows, publication, sum(r["langs"])
+                )
+            elif support_rows:
+                score += 0.34 * support_rows[0]["strength"]
+            if score > 0.22 and (entries or name or len(support_rows) >= 2):
                 raw[jid] = (score, entries, terms)
         peak = max([v[0] for v in raw.values()] + [1.14])
-        info = {k: q[k] for k in ("kind", "signals", "words", "chars", "terms", "topics", "semantic")}
+        info = {
+            k: q[k] for k in ("kind", "signals", "words", "chars", "terms", "topics", "semantic")
+        }
         info["weak"] = len(q["terms"]) < 4 or not q["topics"] or q["words"] + q["chars"] / 2 < 35
         candidates = {}
+        citations = doc.get("references") or {}
+        if not isinstance(citations, dict) or len(citations) > 500:
+            raise ValueError("请检查输入格式")
         for jid, (v, entries, terms) in raw.items():
-            score = min(98, round(90 * (v / peak) ** 0.75 + min(7, len(terms) * 0.72)))
+            precision = 90 * (v / peak) ** 0.75 + min(7, len(terms) * 0.72)
+            score = min(98, round(precision))
             if score < 36:
                 continue
             topics = [tid for _, tid in entries[:3]]
@@ -558,8 +630,17 @@ class Engine:
                     if record["id"] == jid and record.get("topic") in topics_for_feedback:
                         delta += {"desk": -2, "accepted": 2, "revision": 1}.get(record["status"], 0)
                 delta = min(6, max(-6, delta))
+            times = citations.get(jid, 0)
+            if type(times) is not int or not 0 <= times <= 500:
+                times = 0
             candidates[jid] = dict(
                 fit=score,
+                precision=round(precision, 5),
+                cited=times,
+                citationBoost=min(5, times + 2) if times else 0,
+                related=articles.get(jid, []),
+                venueMatch=venues.get(jid, 0) >= 0.47,
+                sampleCount=len(self.evidence.by_source.get(self.cat[jid].get("oid"), ())),
                 boost=delta,
                 evidence=topics,
                 terms=sorted(terms, key=lambda w: (-weights.get(w, 0), w))[:9],
@@ -596,7 +677,7 @@ class Engine:
             category=cat[0],
             rank=cat[2],
             tier=tier,
-            priority=item["fit"] + item["boost"],
+            priority=item["fit"] + item["boost"] + item.get("citationBoost", 0),
             threshold=round(100 * cutoff, 1),
         )
 
@@ -665,7 +746,9 @@ class Engine:
             if subject and jid not in self.facets.get(subject, ()):
                 continue
             if language and any(
-                r["langs"][i] < 3 for i, code in enumerate(("en", "zh")) if language in ("both", code)
+                r["langs"][i] < 3
+                for i, code in enumerate(("en", "zh"))
+                if language in ("both", code)
             ):
                 continue
             if term and jid not in related and term not in r["lookup"]:
@@ -706,13 +789,24 @@ class Engine:
                 return (r["cas"] or 5, -f, r["name"], r["id"])
             if sort == "cost":
                 return (r["apc"] if r["apc"] is not None else 99999999, -f, r["name"], r["id"])
+            if sort == "cited":
+                return (-r.get("cited", 0), -f, r["id"])
+            if sort == "evidence":
+                proof = r.get("related", [])
+                return (-bool(proof), -(proof[0]["strength"] if proof else 0), -f, r["id"])
             if sort == "target":
                 return (r.get("tier") != "target", -f, r["name"], r["id"])
-            return (-f, -r.get("fit", 0), r["name"], r["id"])
+            return (-f, -r.get("fit", 0), -r.get("precision", 0), r["name"], r["id"])
 
-        items.sort(key=key)
+        # Select by topical priority before alternative sorts. A high impact factor
+        # or low price must not replace the shortlist with weak matches.
         if mode == "match":
+            items.sort(
+                key=lambda r: (-r["priority"], -r["fit"], -r["precision"], r["name"], r["id"])
+            )
             items = items[:100]
+            if criteria.get("relatedOnly"):
+                items = [r for r in items if r.get("related")]
         counts = Counter(i.get("tier") for i in items if i.get("tier"))
         targets = [r for r in items if r.get("tier") == "target"][:8]
         focus = targets if targets else [r for r in items if r.get("fit", 0) >= 48][:8]
@@ -729,9 +823,11 @@ class Engine:
             category=common("category", items[:12]),
             n=len(focus),
             total=len(items),
+            withEvidence=sum(bool(r.get("related")) for r in items),
         )
         if criteria.get("tier"):
             items = [i for i in items if i.get("tier") == criteria["tier"]]
+        items.sort(key=key)
         page = max(0, int(criteria.get("page", 0)))
         size = min(100, max(1, int(criteria.get("size", 12))))
         return dict(
@@ -761,12 +857,22 @@ class Engine:
         ]
         data["profileTopics"].sort(key=lambda pair: not pair[2])
         oid = r.get("oid")
-        papers = self.updates.get(oid, {}).get("papers", self.papers.get(oid, []))
+        fresh = self.updates.get(oid, {}).get("papers", [])
+        cached = (sample()[i][1:] for i in self.evidence.by_source.get(oid, ()))
+        articles = {}
+        for paper in [*fresh, *cached, *self.papers.get(oid, [])]:
+            articles.setdefault(paper[2].lower(), paper)
+        papers = list(articles.values())
 
         def strength(p):
             return sum(weights.get(t, 0) for t in features(p[0]))
 
-        data["papers"] = sorted(papers, key=strength, reverse=True)[:4]
+        excluded = {p["doi"].lower() for p in opt.get("related", [])}
+        data["papers"] = [
+            p
+            for p in sorted(papers, key=lambda p: (-p[1], -strength(p), p[2]))
+            if p[2].lower() not in excluded
+        ][:4]
         data["sample"] = len(papers)
         data["personal"] = stats(personal["history"], jid)
         return data

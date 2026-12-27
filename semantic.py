@@ -27,7 +27,9 @@ class Encoder:
         opt.inter_op_num_threads = 1
         opt.add_session_config_entry("session.intra_op.allow_spinning", "0")
         self.sess = ort.InferenceSession(
-            str(MODEL / "model_qint8_arm64.onnx"), sess_options=opt, providers=["CPUExecutionProvider"]
+            str(MODEL / "model_qint8_arm64.onnx"),
+            sess_options=opt,
+            providers=["CPUExecutionProvider"],
         )
 
     def encode(self, strings, limit=128):
@@ -68,7 +70,7 @@ class SemanticIndex:
             self.tids = db["topics"].tolist()
             self.vec = db["vectors"].astype(np.float32)
 
-    def nearest(self, title, abstract, keywords):
+    def embed(self, title, abstract, keywords):
         import numpy as np
 
         # Keep both scripts visible to the encoder when parallel abstracts are pasted.
@@ -89,11 +91,22 @@ class SemanticIndex:
                 parts.extend(group)
                 weights.extend([weight / len(group)] * len(group))
         if not parts:
-            return {}
+            return None
         v = self.encoder.encode(parts)
-        joint = normalize(np.average(v, axis=0, weights=np.array(weights, np.float32)))
+        return normalize(np.average(v, axis=0, weights=np.array(weights, np.float32)))
+
+    def closest_topics(self, joint):
+        import numpy as np
+
+        if joint is None:
+            return {}
         scores = self.vec @ joint
-        return {self.tids[i]: float(scores[i]) for i in np.argsort(-scores)[:45] if scores[i] > 0.245}
+        return {
+            self.tids[i]: float(scores[i]) for i in np.argsort(-scores)[:45] if scores[i] > 0.245
+        }
+
+    def nearest(self, title, abstract, keywords):
+        return self.closest_topics(self.embed(title, abstract, keywords))
 
 
 @lru_cache(maxsize=1)

@@ -23,8 +23,9 @@ from catalog import (
 )
 from manuscript import parse
 from matcher import Engine
+from references import identify
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 RANKS = HOME / "ranks.json.gz"
 CUSTOM = HOME / "custom.json.gz"
 UPDATES = HOME / "updates.json.gz"
@@ -143,7 +144,10 @@ class Workspace:
                 else:
                     ranks = download_ranks(e.ranks)
                     if ranks.get("revision") == e.ranks.get("revision"):
-                        return {"meta": self.meta(), "notice": "上游版本与本机一致，已核对两个分区文件"}
+                        return {
+                            "meta": self.meta(),
+                            "notice": "上游版本与本机一致，已核对两个分区文件",
+                        }
                 target = ranks
             elif action == "refresh":
                 path = UPDATES
@@ -187,6 +191,8 @@ class Workspace:
 
     def handle(self, action, body, raw=b""):
         e = self.engine
+        if action == "references":
+            return identify(e, body.get("text", ""))
         if action == "subjects":
             return e.subjects
         if action == "init":
@@ -213,7 +219,9 @@ class Workspace:
                     for j in body["ids"][:5]
                     if j in e.cat
                 ]
-            return e.listing(body.get("mode", "match"), body.get("filters", {}), ranking, self.state)
+            return e.listing(
+                body.get("mode", "match"), body.get("filters", {}), ranking, self.state
+            )
         raise ValueError("无此功能")
 
 
@@ -324,7 +332,7 @@ def main():
     args = ap.parse_args()
     if args.desktop:
         if not args.no_browser:
-            print("刊向 · JournalPilot 2.1   正在加载本机期刊库 / Loading local index…", flush=True)
+            print(f"刊向 · JournalPilot {VERSION}   正在加载本机期刊库 / Loading local index…", flush=True)
         os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.host = "127.0.0.1:" + str(server.server_address[1])
@@ -333,6 +341,7 @@ def main():
     server.workspace = Workspace()
     url = server.origin + "/#" + server.token
     if args.desktop:
+
         def reopen():
             try:
                 if webbrowser.open(url):
@@ -347,8 +356,13 @@ def main():
             if server.workspace.engine.semantic:
                 print("语义与关键词 / Semantic + keyword matching")
             else:
-                print("当前仅关键词匹配 / Keyword mode. See START.txt for the Microsoft VC++ x64 runtime.")
-            print("输入 R 再按回车重新打开，直接按回车退出 / R + Enter to reopen. Enter to quit.", flush=True)
+                print(
+                    "当前仅关键词匹配 / Keyword mode. See START.txt for the Microsoft VC++ x64 runtime."
+                )
+            print(
+                "输入 R 再按回车重新打开，直接按回车退出 / R + Enter to reopen. Enter to quit.",
+                flush=True,
+            )
             reopen()
 
         def console():

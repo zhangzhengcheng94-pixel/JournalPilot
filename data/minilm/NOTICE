@@ -1,4 +1,4 @@
-JournalPilot 2.1 uses sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+JournalPilot 2.2 uses sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
 Both original files are included unchanged, under Apache License 2.0.
 https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
 - onnx/model_qint8_arm64.onnx (SHA-256 783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672)
@@ -6,7 +6,9 @@ https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-
 
 The topic feature matrix topics.npz was generated for JournalPilot from the
 OpenAlex English labels and keywords using semantic.py. Weights were not
-fine-tuned. The native edition uses Hugging Face Tokenizers 0.22.2 under
+fine-tuned. venues.npz and titles.npz use the same encoder for journal names
+and sampled titles. Both are reproducible from tools/build_vectors.py.
+The native edition uses Hugging Face Tokenizers 0.22.2 under
 Apache License 2.0. See LICENSE and https://github.com/huggingface/tokenizers.
 
 Chinese topic labels are local machine-assisted translations of OpenAlex topic

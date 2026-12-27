@@ -58,9 +58,11 @@ const translations = {
   '无法解析，请检查文件格式和加密状态，或粘贴中英文摘要':
     'Check file type and encryption or paste the abstract.',
   '文档解压后过大，请改用纯文本或 CSV': 'This document expands beyond the limit. Use plain text or CSV.',
-  '筛选数值不能为负数或无穷大': 'Enter finite nonnegative filter values.',
+  筛选数值不能为负数或无穷大: 'Enter finite nonnegative filter values.',
   '文件不完整，请重新选择文件': 'Incomplete file. Select the file again.',
-  '请检查输入格式': 'Check the input format.',
+  '参考文献限 16 万字符': 'Limit the reference list to 160,000 characters.',
+  '一次最多核对 500 条参考文献': 'Check up to 500 references at a time.',
+  请检查输入格式: 'Check the input format.',
   'ISSN 格式或校验位错误': 'Invalid ISSN or check digit.',
   '同一期刊重复，请合并到一行': 'Use one row per journal.',
   年份须为四位数: 'Enter a four-digit year.',

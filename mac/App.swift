@@ -18,7 +18,7 @@ final class Application: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         let rect = NSScreen.main?.visibleFrame ?? NSRect(x:0,y:0,width:1280,height:820)
         let frame = NSRect(x:0,y:0,width:min(1450,rect.width-38),height:min(990,rect.height-72))
         window=NSWindow(contentRect:frame,styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
-        window.title="刊向 · JournalPilot   /   2.1"
+        window.title="刊向 · JournalPilot   /   2.2"
         window.minSize=NSSize(width:800,height:580)
         window.center()
         window.setFrameAutosaveName("JournalPilot2")

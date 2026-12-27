@@ -330,7 +330,7 @@ function detachExample(active) {
   $('#newkw').placeholder = bi('输入后按回车', 'Enter keywords')
   $('#kind').value = 'auto'
   $('#wc').textContent = lengthText($('#abstract').value)
-  draft = blank()
+  draft = { ...blank(), references: draft.references || {} }
   notify(bi('已清除其余示例内容，请继续填写自己的稿件', 'Sample cleared. Enter your manuscript.'))
 }
 function markChanged() {
@@ -353,6 +353,169 @@ function kwHtml() {
     )
     .join('')
 }
+// Raw references are discarded after preview. Saved drafts only retain selected IDs and counts.
+let quickCompare = new Map()
+function evidenceButton(r) {
+  const n = r.related?.length || 0
+  const label = n ? bi('相近题名', 'Similar titles') + ' ' + n : bi('推荐依据', 'Why this journal')
+  const refs = r.cited ? `<span class="refFlag">${bi('引用', 'Cited')} × ${r.cited}</span>` : ''
+  return `<div class="proofLine"><button class="proofLink ${n ? 'hasProof' : ''}" data-act="proof" data-id="${esc(r.id)}">${icon(n ? 'book-open' : 'circle-help', 13)}${label}</button>${refs}</div>`
+}
+function supportingPapers(r) {
+  const hits = r.related || []
+  return `<div class="proofBlock">
+    ${r.cited ? `<p class="citationLine">${icon('book-check', 16)} ${bi('本稿参考文献中识别到', 'Your references include')} ${r.cited} ${bi('条，排序加', 'entries. Ranking adjustment')} +${r.citationBoost}</p>` : ''}
+    ${r.venueMatch ? `<p class="note">${bi('刊名与稿件语义相近。', 'The journal name is semantically close to the manuscript.')}</p>` : ''}
+    ${
+      hits
+        .map(
+          (p) => `<article class="proofPaper">
+      <div><strong>${esc(p.year)}</strong><small>${p.semantic ? bi('语义相关', 'Semantic match') : bi('关键词相关', 'Keyword match')}</small></div>
+      ${external(p.doi, p.title)}
+      ${p.shared.length ? `<div class="proofWords">${p.shared.map((k) => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
+      <small class="doi">${esc(p.doi.replace('https://doi.org/', 'DOI '))}</small>
+    </article>`
+        )
+        .join('') ||
+      `<p class="note">${r.sampleCount ? bi('本地样本没有检出足够相近的题名。', 'No close title surfaced in this sample.') : bi('本地题名索引暂未覆盖该刊。', 'This journal is outside the local title index.')} ${bi('请核对期刊主页和近期目录。', 'Check the journal website and recent issues.')}</p>`
+    }
+    ${hits.length ? `<p class="note">${bi('每刊最多展示 4 篇。样本覆盖有限，点击论文题名可联网核对 DOI。', 'Up to four examples per journal. Coverage varies. Select a title to verify its DOI online.')}</p>` : ''}
+    </div>`
+}
+async function copyReason(id) {
+  const r = result.rows.find((row) => row.id === id)
+  if (!r) return
+  const topics = (r.evidence || []).map(subj).filter(Boolean)
+  const samples = (r.related || []).slice(0, 3)
+  const lines = [
+    [r.name, 'ISSN ' + r.id, 'JournalPilot ' + meta.version].join(' · '),
+    lastExample ? bi('虚构稿件示例', 'Fictional example') : '',
+    topics.length ? [bi('共同研究主题', 'Shared topics'), ...topics].join(' · ') : '',
+    samples.length
+      ? bi('本地抽样中可核对的相关论文', 'Related papers in the local sample')
+      : bi('本地样本未检出相近题名。', 'No close title surfaced in this sample.'),
+    ...samples.map((p) => [p.year, p.title, p.doi].join(' · ')),
+    bi(
+      '请核对征稿范围、文章类型与近期目录。匹配结果不能预测录用。',
+      'Check the scope, article types and recent issues. Fit does not predict acceptance.'
+    ),
+  ]
+  const summary = lines.filter(Boolean).join('\n')
+  const original = box.querySelector('[data-act="copyReason"]')
+  try {
+    await navigator.clipboard.writeText(summary)
+    notify(bi('已复制选刊依据', 'Copied journal rationale'))
+  } catch {
+    if (!original?.isConnected) return
+    modal(
+      bi('手动复制选刊依据', 'Copy rationale manually'),
+      `<textarea id="copyText" rows="12" readonly>${esc(summary)}</textarea>`,
+      btn('back', bi('返回', 'Back')),
+      '',
+      () => proof(id)
+    )
+    $('#copyText').select()
+  }
+}
+function proof(id) {
+  const r = result.rows.find((r) => r.id === id)
+  if (!r) return
+  const terms = r.terms || []
+  const topics = r.evidence || []
+  modal(
+    bi('推荐依据', 'Why this journal'),
+    `<div class="proofHead">${cover(r, true)}<div><h2>${displayName(r)}</h2><small>${bi('匹配分', 'Fit')} ${r.fit} / 100　 ·　 ISSN ${esc(r.id)}</small></div></div>
+     ${
+       topics.length
+         ? `<h3>${bi('共同研究主题', 'Shared topics')}</h3>
+       <div class="proofTopic">${topics.map((t) => `<div>${subjectPair(t)}</div>`).join('')}</div>`
+         : ''
+     }
+     ${terms.length ? `<div class="proofWords">${terms.map((w) => `<span>${esc(w)}</span>`).join('')}</div>` : ''}
+     <h3>${bi('相近论文题名', 'Similar paper titles')}</h3>
+     ${supportingPapers(r)}
+     <h3>${bi('投稿前核对', 'Before submitting')}</h3><p>${explanation(r)}</p>
+     ${r.review ? `<p class="notice">${bi('请核对是否只接受邀稿。', 'Check whether this journal requires an invitation.')}</p>` : ''}
+     <p class="note">${bi('匹配分反映选题接近度，不能当作录用概率。', 'Fit measures relevance. It does not predict acceptance.')}</p>`,
+    btn('copyReason', bi('复制依据', 'Copy rationale'), 'copy', 'btn', `data-id="${esc(id)}"`) +
+      btn('fullFromProof', bi('期刊详情', 'Full profile'), 'book-open', 'btn primary', `data-id="${esc(id)}"`)
+  )
+}
+function selectionTools() {
+  const selected = Array.from(
+    quickCompare,
+    ([id, name]) =>
+      `<button data-act="quickRemove" data-id="${esc(id)}" aria-label="${bi('移除', 'Remove')} ${esc(name)}"><span>${esc(name)}</span>${icon('x', 12)}</button>`
+  ).join('')
+  return `<div class="proofActions">
+    <button class="proofToggle ${filters.relatedOnly ? 'on' : ''}" data-act="relatedOnly" aria-pressed="${!!filters.relatedOnly}">
+      ${icon(filters.relatedOnly ? 'check' : 'book-open', 15)}
+      ${bi('有相近题名', 'With similar titles')} <b>${result.summary.withEvidence}</b>
+    </button>
+    ${btn('compare', bi('对比', 'Compare') + ` ${quickCompare.size}/4`, 'columns-3', 'proofCompare', quickCompare.size < 2 ? 'disabled' : '')}
+  </div>${selected ? `<div class="quickTags">${selected}</div>` : ''}`
+}
+function referencesPanel() {
+  getInput()
+  const n = Object.keys(draft.references || {}).length
+  modal(
+    bi('参考文献辅助选刊', 'Use your references'),
+    `<p>${bi('粘贴 RIS 或 BibTeX 记录，也可每行填入一个完整刊名、ISSN 或 DOI。可从文献管理器导出。', 'Paste RIS or BibTeX, or enter one full journal name, ISSN or DOI per line.')}</p>
+     <div class="refInput"><label>${icon('file-up', 16)} ${bi('选择文件', 'Choose file')} <input id="refFile" type="file" accept=".ris,.bib,.bibtex,.txt"></label>
+     <textarea id="refText" rows="7" maxlength="160000" spellcheck="false" placeholder="Food Chemistry&#10;0308-8146&#10;..."></textarea></div>
+     <p class="note">${bi('最多 500 条，仅在本机核对。DOI 仅查本地缓存。请在下一步确认结果。保存草稿时只记期刊编号和次数。', 'Up to 500 entries. DOIs are resolved only within the local cache. Only journal IDs and counts are kept in saved drafts.')}</p>
+     ${n ? `<p>${bi('已应用的期刊数，下次应用将替换当前列表', 'Journals in use. Applying a new list replaces them')} · ${n}</p>` : ''}`,
+    (n ? btn('clearRefs', bi('清除', 'Clear'), 'trash-2', 'textbtn') : '') +
+      btn('previewRefs', bi('核对文献', 'Check references'), 'book-check', 'btn primary')
+  )
+}
+async function previewRefs() {
+  const field = $('#refText')
+  if (!field?.value.trim()) return notify(bi('请先输入参考文献', 'Enter your references first.'))
+  const before = field.value
+  const d = await api('references', { text: before })
+  if ($('#refText') !== field || before !== field.value) return
+  const stats = [
+    [d.matched, bi('已识别', 'Matched')],
+    [d.skipped, bi('未采用', 'Skipped')],
+    [d.duplicates, bi('重复', 'Duplicates')],
+  ]
+  modal(
+    bi('确认引用来源', 'Confirm cited journals'),
+    `<div class="refStats">${stats.map(([v, t]) => `<div><strong>${v}</strong><small>${t}</small></div>`).join('')}</div>
+    <p>${bi('勾选要参考的期刊。只调整已有候选的顺序，每刊最多加 5 分。不会改变匹配分或分区。', 'Select journals to use. Only existing candidates get a ranking adjustment of up to 5 points. Fit and quartiles stay unchanged.')}</p>
+    ${d.conflicts ? `<p class="notice">${bi('已跳过标识冲突的记录', 'Conflicting records skipped')} · ${d.conflicts}</p>` : ''}
+    ${
+      d.rows
+        .map(
+          (r) =>
+            `<label class="refChoice"><input type="checkbox" checked data-reference="${esc(r.id)}" value="${r.count}"><span>${esc(r.name)}<small>ISSN ${esc(r.id)}</small></span><b>× ${r.count}</b></label>`
+        )
+        .join('') ||
+      `<p class="note">${bi('没有识别出期刊，请检查完整刊名或 ISSN。', 'No journal matched. Try full journal names or ISSNs.')}</p>`
+    }`,
+    btn('back', bi('返回修改', 'Edit list')) +
+      btn('applyRefs', bi('应用', 'Apply'), 'check', 'btn primary', d.rows.length ? '' : 'disabled'),
+    '',
+    () => {
+      referencesPanel()
+      $('#refText').value = before
+    }
+  )
+}
+async function setReferences(refs) {
+  close()
+  changeKw()
+  getInput()
+  draft.references = refs
+  if (!Object.keys(refs).length && filters.sort === 'cited') filters.sort = 'fit'
+  reqNo++
+  quickCompare.clear()
+  dirty = true
+  renderView()
+  if (draft.title || draft.abstract || draft.keywords) await run()
+}
+
 function form() {
   return `<aside class="card formcard">
   <div class="formhead"><h2>${icon('file-text', 20)}${bi('稿件', 'Manuscript')}</h2><div>${btn('examples', `${bi('示例', 'Samples')} ${icon('chevron-down', 14)}`, '', 'textbtn blue')}${ico('clear', 'trash-2', bi('清空稿件', 'Clear manuscript'))}</div></div>
@@ -368,6 +531,7 @@ function form() {
     <input type="hidden" id="keywords" value="${esc(draft.keywords)}">
   </div>
   <div class="group inline"><label for="kind">${bi('文章类型', 'Type')}</label>${select('kind', kinds, draft.kind)}</div>
+  <button class="refOpen" data-act="refs">${icon('book-open', 16)}<span>${bi('导入参考文献', 'Add references')}</span>${Object.keys(draft.references || {}).length ? `<b>${Object.keys(draft.references).length}</b>` : '<small>RIS · BibTeX</small>'}${icon('chevron-right', 14)}</button>
   <div class="actions">${btn('match', dirty ? bi('开始匹配', 'Find journals') : bi('重新匹配', 'Match again'), 'sparkles', 'btn primary large', 'id="matchBtn"')}${ico('save', 'save', bi('保存稿件到本机', 'Save locally'), '', 'btn save')}</div>
   <div class="footnote">${icon('shield-check', 15)}${bi('稿件留在本机，默认不保存', 'Local only. Save manually.')}</div>
   </aside>`
@@ -437,6 +601,8 @@ async function run() {
   changeKw()
   getInput()
   const d = docCopy(draft)
+  if (dirty) quickCompare.clear()
+  if (!Object.keys(d.references || {}).length && filters.sort === 'cited') filters.sort = 'fit'
   const b = $('#matchBtn')
   if (!d.title && !d.abstract && !d.keywords)
     return notify(bi('请上传稿件或填写内容', 'Add text or upload a file.'))
@@ -512,8 +678,9 @@ function quart(r) {
   return r.q ? `Q${r.q}` : '—'
 }
 function rating(r) {
+  const adjustment = (r.boost || 0) + (r.citationBoost || 0)
   return r.fit
-    ? `<div class="rating" title="${bi('匹配分满分 100，不能预测录用率。', 'Fit out of 100. Acceptance is unknown.')}${r.boost ? bi('个性化排序调整 ', 'Ranking adjustment ') + r.boost + bi(' 分', ' pts') : ''}"><b>${r.fit}</b>${r.boost ? `<small>${r.boost > 0 ? '+' : ''}${r.boost}</small>` : ''}<div><i style="width:${r.fit}%"></i></div></div>`
+    ? `<div class="rating" title="${bi('匹配分满分 100，不能预测录用率。', 'Fit out of 100. Acceptance is unknown.')}${adjustment ? bi('排序调整合计 ', 'Total ranking adjustment ') + adjustment + bi(' 分', ' pts') : ''}"><b>${r.fit}</b>${adjustment ? `<small>${adjustment > 0 ? '+' : ''}${adjustment}</small>` : ''}<div><i style="width:${r.fit}%"></i></div></div>`
     : '—'
 }
 function row(r, rank) {
@@ -541,7 +708,8 @@ function row(r, rank) {
   return `<tr data-journal="${r.id}">
     <td class="journal"><div class="publine">
     ${view === 'stars' ? `<input type="checkbox" data-pick="${r.id}" aria-label="${bi('选择', 'Select')} ${esc(r.name)}" ${checked ? 'checked' : ''}>` : `<span class="rank">${rank}</span>`}
-    ${cover(r)}<div class="jm"><button data-act="detail" data-id="${r.id}" title="${esc(r.name)}">${displayName(r)}</button><div class="muted" title="${esc(info.filter(Boolean).join(' · '))}">${info.filter(Boolean).map(esc).join('<em></em>')}${r.userYear ? bi(' · 本地修订', ' Edited') : ''}</div></div>
+    ${mode ? `<input data-quick="${esc(r.id)}" type="checkbox" title="${bi('加入对比', 'Compare')}" aria-label="${bi('对比', 'Compare')} ${esc(r.name)}" ${quickCompare.has(r.id) ? 'checked' : ''}>` : ''}
+    ${cover(r)}<div class="jm"><button data-act="detail" data-id="${r.id}" title="${esc(r.name)}">${displayName(r)}</button><div class="muted" title="${esc(info.filter(Boolean).join(' · '))}">${info.filter(Boolean).map(esc).join('<em></em>')}${r.userYear ? bi(' · 本地修订', ' Edited') : ''}</div>${mode ? evidenceButton(r) : ''}</div>
     </div></td>
     <td>${rating(r)}</td><td class="metric" title="${r.casYear || ''} ${esc(r.major)}">${zone(r)}</td>
     <td class="metric" title="${esc(categoryLabel(r.category))} ${esc(r.rank)}">${quart(r)}${r.qs.length > 1 ? '<sup>⁺</sup>' : ''}</td>
@@ -569,6 +737,10 @@ function renderResults() {
       : bi('期刊目录', 'Directory')
   const sorts = {
     fit: bi('匹配优先', 'Best fit'),
+    ...(isM ? { evidence: bi('相近论文优先', 'Similar titles first') } : {}),
+    ...(isM && Object.keys(sent?.references || {}).length
+      ? { cited: bi('引用优先', 'Most cited here') }
+      : {}),
     target: bi('主投优先', 'Targets first'),
     jif: bi('影响因子从高到低', 'JIF ↓'),
     cas: bi('中科院分区', 'CAS tier'),
@@ -584,6 +756,7 @@ function renderResults() {
    <div class="cardtop"><h2>${label}<span>${fmt(count)}</span></h2><div class="buttons">
    ${btn('filters', fc ? bi('筛选 · ', 'Filters ') + fc : bi('筛选', 'Filters'), 'sliders-horizontal', fc ? 'btn tinted' : 'btn')}
    ${btn('export', bi('导出', 'Export'), 'download', 'btn', count ? '' : 'disabled')}</div></div>
+   ${isM ? `<div id="selectionTools">${selectionTools()}</div>` : ''}
    <div class="tabsbar">${
      isM
        ? `<div class="tabs">${Object.entries({
@@ -672,7 +845,7 @@ function showAssessment() {
   <h3>${bi('匹配主题 ', 'Topics ')}${lightTag(info.semantic ? bi('本机语义 + 关键词', 'Local model + keywords') : bi('关键词', 'Keywords'), 'demo')}</h3>${info.topics.map((t) => `<div class="line">${subjectPair(t[0])}<small>${subjectPair(subkey(t[0]))}</small></div>`).join('') || `<p>${bi('未找到稳定的主题分类，建议补全摘要。', 'Add an abstract for a clearer classification.')}</p>`}
   <h3>${bi('研究设计线索', 'Research signals')}</h3><div id="signals">${signals}</div>
   <p class="note">${bi('关键词命中无法核定研究质量或创新性。勾选项只影响冲刺、主投和备选的划分，不改变原始匹配分。', 'These signals adjust strategy only. They cannot establish quality or novelty and do not change topic fit.')}</p>
-  <h3>${bi('分区依据', 'Tier summary')}</h3><p>${bi(`根据当前排序中前 ${summary.n} 本主投或相关候选，分别取最常见的中科院大类和 JCR 学科分区。两项可以来自不同期刊，分区只描述期刊。`, `Most common CAS and JCR tiers among the first ${summary.n} target or related journals. The two tiers may come from different journals and do not grade the paper.`)}</p>
+  <h3>${bi('分区依据', 'Tier summary')}</h3><p>${bi(`按推荐优先级取前 ${summary.n} 本主投或相关候选，分别取最常见的中科院大类和 JCR 学科分区。两项可以来自不同期刊，分区只描述期刊。`, `Most common CAS and JCR tiers among the first ${summary.n} target or related journals in recommendation order. The two tiers may come from different journals and do not grade the paper.`)}</p>
   ${meta.semantic ? `<label class="check"><input id="useSemantic" type="checkbox" ${sent.semantic !== false ? 'checked' : ''}>${bi('使用本地 MiniLM 语义模型', 'Use multilingual MiniLM offline')}</label>` : ''}
   <label class="check"><input id="personal"  type="checkbox" ${sent.learn !== false ? 'checked' : ''}>${bi('使用本机反馈和投稿记录调整排序', 'Personalize with feedback and submission history')}</label>`,
     btn('resetSignals', bi('自动识别', 'Auto'), 'rotate-ccw', 'textbtn') +
@@ -773,6 +946,7 @@ async function detail(id, callback = null) {
    ${published(r)}${chance(r)}${r.review ? `<div class="notice">${bi('分区表标记为综述刊，请核对是否接受自由投稿。', 'Review journal. Check whether unsolicited submissions are accepted.')}</div>` : ''}
    ${r.boost ? `<p>${bi('个性化调整', 'Personal adjustment')} ${r.boost}</p>` : ''}
    ${mention}
+   ${r.fit ? `<h3>${bi('相近论文题名', 'Similar paper titles')}</h3>${supportingPapers(r)}` : ''}
    <h3>${bi('这本刊常发什么', 'Top published topics')}</h3>
    ${
      r.profileTopics
@@ -784,9 +958,9 @@ async function detail(id, callback = null) {
        .join('') || `<p>${bi('暂缺主题画像，仅有刊名或分类信息。', 'No topic profile on file.')}</p>`
    }
    <p class="note">${bi('OpenAlex 的累计主题计数可重复，不能相加作为总发文量。', 'OpenAlex topic counts overlap.')}</p>
-   <h3>${bi('近年论文题录', 'Recent papers')}</h3>
-   ${r.papers.map(([t, y, d]) => `<div class="paper"><small>${esc(y)}</small>${external(d, t)}</div>`).join('') || `<p>${bi('本刊尚未缓存论文题录。可按下方按钮在线补充。', 'Refresh online to cache recent titles.')}</p>`}
-   ${r.sample ? `<p class="note">${bi('按关键词排序的本地样本', 'Local titles ranked by term overlap')} · ${r.sample}</p>` : ''}
+   <h3>${bi('其他近期题名', 'Other local titles')}</h3>
+   ${r.papers.map(([t, y, d]) => `<div class="paper"><small>${esc(y)}</small>${external(d, t)}</div>`).join('') || `<p>${bi('暂无其他题录。可按下方按钮联网补充。', 'No further titles. Refresh online to add recent examples.')}</p>`}
+   ${r.sample ? `<p class="note">${bi('本地样本总数，按年份展示', 'Local sample size, newest first')} · ${r.sample}</p>` : ''}
    ${r.oid ? btn('refreshProfile', bi('联网更新本刊资料和题录', 'Refresh online'), 'refresh-cw', 'btn', idAttr) : ''}
    <p class="note">${bi('仅发送 OpenAlex 刊号，资料日期', 'Only the journal ID is sent to OpenAlex. Data as of')} ${r.refreshed || meta.stamp}。</p>
    ${partition(bi('中科院大类 · ', 'CAS field · ') + (r.casYear || '—'), r.major || r.cas ? [[casName(r.major) + (r.top ? ' · Top' : ''), r.cas, r.cr]] : [], true)}
@@ -861,8 +1035,9 @@ function editRecord(id, uid) {
       .catch(warn)
 }
 async function compare() {
-  if (picked.length < 2) return notify(bi('请先勾选 2–4 本期刊', 'Select 2–4 journals'))
-  const data = await api('details', { ids: picked, doc: sent, domain: starFilters.domain })
+  const ids = view === 'match' ? Array.from(quickCompare.keys()) : picked
+  if (ids.length < 2) return notify(bi('请先勾选 2–4 本期刊', 'Select 2–4 journals'))
+  const data = await api('details', { ids, doc: sent, domain: filter().domain })
   const specs = [
     [
       bi('期刊', 'Journal'),
@@ -870,6 +1045,11 @@ async function compare() {
     ],
     [bi('匹配分', 'Fit'), (r) => r.fit || '—'],
     [bi('投稿建议', 'Strategy'), (r) => tagTier(r.tier)],
+    [
+      bi('相近论文', 'Similar paper'),
+      (r) => (r.related?.length ? external(r.related[0].doi, r.related[0].title) : '—'),
+    ],
+    [bi('本稿引用', 'Times cited here'), (r) => r.cited || '—'],
     [bi('收录', 'Index'), (r) => esc(r.wos || '—')],
     [bi('中科院', 'CAS'), (r) => `${esc(casName(r.major))} ${zone(r)} ${r.top ? 'Top' : ''}`],
     [
@@ -931,7 +1111,9 @@ function dataPanel() {
  ${row('OpenAlex · ' + bi('学科地图', 'Subjects'), `${m.fieldCount} ${bi('学科', 'fields')} · ${m.subCount} ${bi('子学科', 'subfields')} · ${fmt(m.linked)} / ${fmt(m.topicCount)} ${bi('主题有关联期刊', 'topics with journal links')}`, m.stamp)}
  ${row(bi('发文语言', 'Published languages'), `${bi('中文', 'Chinese')} ${fmt(m.zhCount)} · ${bi('英文', 'English')} ${fmt(m.enCount)}`, '2021–26')}
  <p class="note">${bi('每种语言至少 3 条文章或综述记录。依据 OpenAlex 标记，数量可重叠，有漏收。以出版方征稿要求为准。', 'At least three articles or reviews per language according to OpenAlex. Coverage is incomplete and counts may overlap. Check current author guidelines.')}</p>
- ${row(bi('离线题录', 'Local titles'), fmt(m.papers) + ' / ' + fmt(m.samples) + ' ' + bi('本期刊', 'journals'), m.updates + ' ' + bi('已更新', 'refreshed'))}
+ ${row(bi('题名匹配库', 'Title matching'), fmt(m.titleRows) + ' / ' + fmt(m.titleSources) + ' ' + bi('本期刊', 'journals'), m.titleVectors ? bi('向量已载入', 'Vectors ready') : bi('关键词', 'Keywords'))}
+ <p class="note">${bi('从公开题录抽样，以英文为主。语义模型支持中文跨语种匹配。未检出相近题名时，仍请核对期刊范围。', 'The sample is mostly English. Multilingual matching supports Chinese queries. Check scope even when no title is found.')}</p>
+ ${row(bi('原始题录样本', 'Original title sample'), fmt(m.papers) + ' / ' + fmt(m.samples) + ' ' + bi('本期刊', 'journals'), m.updates + ' ' + bi('已更新', 'refreshed'))}
  ${row(bi('期刊整体录用率', 'Acceptance data'), bi('期刊主页与本地修订，详见各刊来源。', 'Publisher pages and local edits. See individual sources.'), m.decisions)}
  <h3>${bi('导入表格', 'Import data')} ${lightTag(m.custom, 'demo')}</h3>
  <p>${bi('支持 CSV 和 XLSX 首张表，中英文表头均可。按 ISSN 合并，同刊新行替换原修订。录用率填 0 到 100 并注明来源。', 'Use the template with Chinese or English headers in CSV or the first XLSX sheet. Each ISSN replaces its previous edit. Cite a source for rates from 0 to 100.')}</p>
@@ -965,6 +1147,12 @@ function showHelp() {
       'Submission strategy',
       '匹配分低于 48 建议核对。按 0 至 4 项线索分别以学科前 32%、24.5%、16%、9.5%、5.5% 作为冲刺参考线。缺分区时显示待定。经验规则无法预测录用率，也不能衡量创新性。',
       'Check scores below 48. With 0–4 signals the reach thresholds are the top 32%, 24.5%, 16%, 9.5% and 5.5% respectively. Missing ranks remain unrated. Heuristics cannot predict acceptance or measure novelty.',
+    ],
+    [
+      '题名与参考文献',
+      'Titles and references',
+      '相近题名来自部分期刊的公开样本。可直接勾选 2–4 刊对比。参考文献逐条核对后，可让候选刊排序增加 3 至 5 分。更换稿件请先清空，避免沿用引用来源。',
+      'Titles are sampled. Compare 2–4 journals directly. Confirmed references add 3–5 points to ranking only. Clear the form before switching manuscripts.',
     ],
     [
       '个人记录',
@@ -1053,13 +1241,17 @@ async function exportRows(html) {
     bi('别名', 'Aliases'),
     '中文 Chinese 2021–26',
     '英文 English 2021–26',
+    bi('相近论文题名', 'Similar titles'),
+    bi('相近论文 DOI', 'Similar paper DOIs'),
+    bi('本稿引用', 'Times cited here'),
+    bi('引用调整', 'Citation adjustment'),
   ]
   const data = rows.map((r, i) => [
     i + 1,
     r.name,
     r.id,
     r.fit,
-    r.boost,
+    (r.boost || 0) + (r.citationBoost || 0),
     tiers[r.tier],
     r.wos,
     casName(r.major),
@@ -1082,12 +1274,29 @@ async function exportRows(html) {
     subj(r.subject),
     r.aliases.join(' | '),
     ...r.langs,
+    (r.related || []).map((t) => t.title).join(' | '),
+    (r.related || []).map((t) => t.doi).join(' | '),
+    r.cited,
+    r.citationBoost,
   ])
   if (!html) csv('刊向-选刊清单', [cols, ...data])
   else {
-    const selected = [0, 1, 3, 5, 7, 8, 11, 12, 14, 18]
+    const selected = [0, 1, 3, 5, 7, 8, 11, 12, 14, 18, 30]
+    const appendix = rows
+      .filter((r) => r.related?.length)
+      .map(
+        (r) =>
+          `<h3>${esc(r.name)}</h3><ol>${r.related
+            .filter((p) => /^https:\/\/doi\.org\/10\./i.test(p.doi))
+            .map(
+              (p) =>
+                `<li>${esc(p.year)} · ${esc(p.title)} · <a rel="noreferrer" href="${esc(p.doi)}">${esc(p.doi)}</a></li>`
+            )
+            .join('')}</ol>`
+      )
+      .join('')
     const table = [cols, ...data].map(
-      (row) => '<tr>' + selected.map((i) => '<td>' + esc(row[i] || '—') + '</td>').join('') + '</tr>'
+      (row) => '<tr>' + selected.map((i) => '<td>' + esc(row[i] ?? '—') + '</td>').join('') + '</tr>'
     )
     download(
       '刊向-选刊报告.html',
@@ -1095,7 +1304,7 @@ async function exportRows(html) {
     <style>body{margin:5%;color:#172a46;font:14px/1.65 system-ui,sans-serif}h1{font-size:26px}table{width:100%;border-collapse:collapse;border-block:2px solid #19304c;font-size:12px}td{padding:9px 6px;vertical-align:top}thead{border-bottom:1px solid #19304c;font-weight:700}tr{break-inside:avoid}h4{color:#245dda}footer{color:#546889;margin-top:25px}@page{size:landscape;margin:15mm}</style>
     <body><h4>刊向　JOURNALPILOT　/　${esc(new Date().toLocaleDateString())}</h4><h1>${esc(title)}</h1><p>${esc(info.topics?.map((t) => subj(t[0])).join(' · ') || bi('期刊筛选', 'Journal search'))}</p>
     <p>${bi('中科院大类', 'CAS')} ${meta.years.casYear || '—'} · JIF ${meta.years.jcrYear || '—'} · ${bi('匹配分仅供比较主题相关性，不能作为录用概率。', 'Fit measures topical relevance. Acceptance is unknown.')}</p>
-    <table><thead>${table[0]}</thead><tbody>${table.slice(1).join('')}</tbody></table><footer>${esc(source)} ${bi('年份和来源详见 CSV。', 'See CSV for years and sources.')}</footer></body></html>`,
+    <table><thead>${table[0]}</thead><tbody>${table.slice(1).join('')}</tbody></table>${appendix ? `<h2>${bi('相近论文题录 · 抽样', 'Related titles · sample')}</h2>${appendix}` : ''}<footer>${esc(source)} ${bi('年份和来源详见 CSV。', 'See CSV for years and sources.')}</footer></body></html>`,
       'text/html'
     )
   }
@@ -1144,6 +1353,7 @@ async function parseFile(f) {
   const no = ++reqNo
   const d = await api('parse', {}, f)
   if (no !== reqNo || view !== 'match') return
+  quickCompare.clear()
   draft = { ...blank(), title: d.title, abstract: d.abstract, keywords: d.keywords }
   isExample = false
   dirty = true
@@ -1317,6 +1527,7 @@ async function action(b) {
           await modify({ action: act })
           if (act === 'erase') {
             picked = []
+            quickCompare.clear()
             result = null
             match = null
             sent = null
@@ -1344,6 +1555,7 @@ async function action(b) {
       const clear = () => {
         reqNo++
         result = null
+        quickCompare.clear()
         draft = blank()
         match = null
         sent = null
@@ -1412,6 +1624,32 @@ async function action(b) {
       box.querySelector('.modalScroll').scrollTop = pos
       return notify(value ? bi('已记录本机反馈', 'Feedback saved') : bi('已撤销反馈', 'Feedback removed'))
     }
+    case 'refs':
+      return referencesPanel()
+    case 'previewRefs':
+      return previewRefs()
+    case 'applyRefs':
+      return setReferences(
+        Object.fromEntries($$('[data-reference]:checked').map((x) => [x.dataset.reference, Number(x.value)]))
+      )
+    case 'clearRefs':
+      return setReferences({})
+    case 'copyReason':
+      return copyReason(id)
+    case 'proof':
+      return proof(id)
+    case 'fullFromProof':
+      return detail(id, () => proof(id))
+    case 'quickRemove':
+      quickCompare.delete(id)
+      $$('[data-quick]').forEach((el) => {
+        if (el.dataset.quick === id) el.checked = false
+      })
+      $('#selectionTools').innerHTML = selectionTools()
+      return
+    case 'relatedOnly':
+      Object.assign(filters, { page: 0, tier: '', relatedOnly: !filters.relatedOnly })
+      return load()
     case 'filters':
       return showFilters()
     case 'resetFilters':
@@ -1542,6 +1780,16 @@ document.addEventListener('change', async (e) => {
       getInput()
       markChanged()
     }
+    if (el.dataset.quick) {
+      const id = el.dataset.quick
+      if (el.checked && quickCompare.size >= 4) {
+        el.checked = false
+        return notify(bi('最多同时对比 4 本期刊', 'Compare up to 4 journals.'))
+      }
+      if (el.checked) quickCompare.set(id, result.rows.find((r) => r.id === id).name)
+      else quickCompare.delete(id)
+      $('#selectionTools').innerHTML = selectionTools()
+    }
     if (el.dataset.pick) {
       const id = el.dataset.pick
       if (el.checked && picked.length >= 4) {
@@ -1554,7 +1802,14 @@ document.addEventListener('change', async (e) => {
     if (el.type === 'file' && el.files.length) {
       const f = el.files[0]
       el.value = ''
-      if (el.id === 'sheet') await importSheet(f)
+      if (el.id === 'refFile') {
+        if (f.size > 480000) return notify(bi('请缩小文献文件', 'Use a smaller reference file.'))
+        const t = await f.text()
+        if ($('#refFile') !== el) return
+        if (t.length > 160000 || t.includes('\uFFFD'))
+          return notify(bi('请用 UTF-8 编码，限 16 万字符。', 'Use UTF-8 and up to 160,000 characters.'))
+        $('#refText').value = t
+      } else if (el.id === 'sheet') await importSheet(f)
       else await parseFile(f)
     }
   } catch (err) {

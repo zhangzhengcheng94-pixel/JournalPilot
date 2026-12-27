@@ -13,10 +13,12 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 NAME = f"JournalPilot-{VERSION}-Windows-x64"
 APP_FILES = (
     "main.py", "matcher.py", "manuscript.py", "semantic.py", "catalog.py",
+    "evidence.py", "references.py", "data/evidence.json.gz",
+    "data/minilm/venues.npz", "data/minilm/titles.npz",
     "data/decisions.json", "data/phrases.txt", "data/papers.json.gz", "data/profiles.json.gz",
     "data/subjects.json.gz", "data/minilm/LICENSE", "data/minilm/NOTICE", "data/minilm/topics.npz",
     "data/minilm/model_qint8_arm64.onnx", "data/minilm/tokenizer.json",
@@ -59,7 +61,8 @@ def build(dest, cache):
     for rel in ("LICENSE", "README.md", "README.en.md", "windows/GO-LICENSE.txt", "windows/START.txt"):
         shutil.copyfile(ROOT / rel, dest / Path(rel).name)
     (dest / "docs").mkdir()
-    shutil.copyfile(ROOT / "docs/preview.png", dest / "docs/preview.png")
+    for doc in ("preview.png", "proof.png", "COMPARISON.md"):
+        shutil.copyfile(ROOT / "docs" / doc, dest / "docs" / doc)
     env = dict(os.environ, GOOS="windows", GOARCH="amd64", CGO_ENABLED="0", GOTOOLCHAIN="local", GOPROXY="off")
     for args in (
         ["vet"],

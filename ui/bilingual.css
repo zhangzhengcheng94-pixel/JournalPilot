@@ -644,3 +644,307 @@ nav {
     display: none;
   }
 }
+/* Local evidence, comparison and citation review */
+.refOpen,
+.proofActions,
+.proofToggle,
+.proofCompare,
+.proofLine,
+.jm .proofLink,
+.quickTags,
+.quickTags button,
+.proofHead,
+.refInput label,
+.refChoice,
+.citationLine {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.refOpen {
+  padding: 9px 11px;
+  border: 1px solid #dae4f5;
+  border-radius: 10px;
+  color: #2057b6;
+  background: #f8fbff;
+  font-size: 12.5px;
+  font-weight: 600;
+  width: 100%;
+  text-align: left;
+  margin-top: 14px;
+}
+.refOpen:hover,
+.proofToggle:hover:not(.on),
+.quickTags button:hover {
+  background: #edf4ff;
+}
+.refOpen span {
+  flex: 1;
+}
+.refOpen small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #657896;
+}
+.refOpen b,
+.proofToggle b {
+  font-variant-numeric: tabular-nums;
+  background: #e1ecff;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+}
+#selectionTools {
+  padding: 0 20px 11px;
+}
+.proofActions {
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.proofToggle,
+.proofCompare {
+  font: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  line-height: 1.35;
+}
+.proofToggle {
+  background: #f1f6ff;
+  color: #235aba;
+}
+.proofCompare {
+  color: #2457b4;
+  border: 1px solid #d7e3f5;
+}
+.proofCompare:disabled {
+  opacity: 1;
+  color: #70829e;
+  border-color: #dde4ef;
+}
+.proofCompare:hover:enabled,
+.proofToggle.on {
+  color: white;
+  background: #215bd5;
+}
+.proofToggle.on b {
+  background: #ffffff32;
+}
+.quickTags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.quickTags button {
+  font-size: 12px;
+  color: #345885;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #f1f5fc;
+  max-width: 210px;
+}
+.quickTags button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.quickTags .i {
+  flex-shrink: 0;
+}
+.journals input[data-quick] {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  accent-color: #245ddd;
+  cursor: pointer;
+}
+.publine:has([data-quick]) {
+  gap: 9px;
+}
+.proofLine {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.jm .proofLink,
+.refFlag {
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #617799;
+  font-weight: 500;
+  gap: 4px;
+}
+.jm .proofLink.hasProof {
+  color: #087465;
+  font-weight: 600;
+}
+.jm .proofLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.refFlag {
+  color: #6846b7;
+}
+.proofHead {
+  gap: 15px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid #e0e8f3;
+}
+.proofHead h2 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 0 0 5px;
+}
+.proofTopic {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.proofTopic > div {
+  background: #f2f6fe;
+  color: #345381;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.proofWords {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.proofWords span {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  color: #446188;
+  background: #ecf2fb;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.proofPaper {
+  border: 1px solid #dee6f1;
+  border-left: 3px solid #429c8e;
+  border-radius: 9px;
+  padding: 11px 15px;
+  margin-bottom: 10px;
+}
+.proofPaper strong {
+  margin-right: 10px;
+  color: #087465;
+  font-size: 13px;
+}
+.proofPaper > a {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: #153969;
+}
+.proofPaper > a:hover {
+  color: var(--accent);
+}
+.proofPaper .doi {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+  font-size: 11.5px;
+}
+.citationLine {
+  color: #563fa5;
+  background: #f5f3ff;
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 13px;
+}
+.refInput label {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  padding-bottom: 10px;
+}
+.refInput input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.refInput label:focus-within {
+  outline: 2px solid #165ce8;
+}
+#refText {
+  min-height: 150px;
+  width: 100%;
+  max-height: 33vh;
+  resize: vertical;
+  border: 1px solid #cfdaeb;
+  border-radius: 10px;
+  padding: 11px;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+}
+.refStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.refStats div {
+  display: grid;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f0f5fc;
+}
+.refStats strong {
+  font-size: 21px;
+  color: #174c9c;
+}
+.refChoice {
+  padding: 11px 4px;
+  gap: 12px;
+  cursor: pointer;
+  border-top: 1px solid #e1e7ef;
+}
+.refChoice input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.refChoice span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.refChoice small {
+  display: block;
+}
+.refChoice b {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 740px) {
+  #selectionTools {
+    padding: 0 12px 9px;
+  }
+  .proofToggle,
+  .proofCompare {
+    font-size: 11.5px;
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .publine:has([data-quick]) {
+    gap: 6px;
+  }
+  .publine:has([data-quick]) .cover {
+    display: none;
+  }
+  .refOpen {
+    font-size: 12px;
+  }
+}

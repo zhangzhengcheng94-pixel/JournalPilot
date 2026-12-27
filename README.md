@@ -1,12 +1,14 @@
 # 刊向 · JournalPilot
 
-[English guide](README.en.md)　·　**2.1.0**　·　[MIT 开源许可](LICENSE)
+[English guide](README.en.md)　·　**2.2.0**　·　[MIT 开源许可](LICENSE)
 
 用中文、英文或混合稿件检索期刊，比较分区和证据，管理投稿记录。默认双语并列，右上角可单独切换中文或英文。**界面语言、稿件语言、期刊发文语言分别控制**。只在本机运行，选刊不会将稿件交给在线服务。程序不代投。
 
-[下载 Windows x64](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.1.0/JournalPilot-2.1.0-Windows-x64.zip) · [下载 Mac 苹果芯片版](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.1.0/JournalPilot-2.1.0-macOS-arm64.zip) · [源码含模型](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.1.0/JournalPilot-2.1.0-source.zip) · [SHA-256](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.1.0/SHA256SUMS.txt)
+[下载 Windows x64](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.2.0/JournalPilot-2.2.0-Windows-x64.zip) · [下载 Mac 苹果芯片版](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.2.0/JournalPilot-2.2.0-macOS-arm64.zip) · [源码含模型](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.2.0/JournalPilot-2.2.0-source.zip) · [SHA-256](https://github.com/zhangzhengcheng94-pixel/JournalPilot/releases/download/v2.2.0/SHA256SUMS.txt)
 
-**2.1 新版** 支持 Windows 便携启动，能够同时提取中英文摘要，修复了导入过程中清空或更换稿件后仍显示旧结果的问题。公开包包含本地模型和期刊档案。中科院及 JCR 分区表需要在「数据管理」自行导入有权使用的表格，或按需联网获取。匹配分衡量选题接近度，不能换算成个人录用率。
+**2.2 新版**　输入题名和摘要后，直接看候选刊发表过哪些相近论文，核对 DOI，勾选 2–4 本期刊横向比较。可以导入参考文献辅助排序。内置 **95,624 条题名，覆盖 16,917 本期刊**。在 26 学科的 520 篇留出题名中，原刊排进前十的数量从 69 篇增至 89 篇。[同类工具对照、分学科结果和复测方法](docs/COMPARISON.md)
+
+公开包自带本地模型和期刊档案。中科院及 JCR 分区表需要在「数据管理」自行导入有权使用的表格，或按需联网获取。匹配分衡量选题接近度，不能换算成个人录用概率。
 
 ![刊向双语界面，虚构的公交出行示例](docs/preview.png)
 
@@ -28,8 +30,9 @@
 2. 也可以粘贴中文、英文或中英对照的题名、摘要和关键词。关键词用逗号、分号或回车分隔。点击 **开始匹配** 或按 ⌘ Enter。首次填写时建议保留自动识别文种。只提供题名时将标为初筛。
 3. 点 **评估依据** 核对主题和研究设计线索。自动识别可能误读否定句或引言，请按真实研究勾选。可分别关闭语义模型或个性化排序。
 4. 在 **筛选** 中选收录、分区、大类、具体 JCR 学科、影响因子、OA、费用上限或已知全刊录用率。指定 JCR 学科后，按该学科筛选。右上角可切换到主投优先。推荐列表在筛选后最多显示 100 本，期刊库可独立查找全部记录。
-5. 点刊名展开详情，核对各学科的分区、主题、样本论文和投稿提示。书签可加入收藏。**收藏对比** 里勾选 2–4 本横向比较。**导出** 可保存为 Excel 可读的 UTF-8 CSV 或离线 HTML 报告。
-6. 在期刊详情记录投稿。**投稿记录** 可修改状态、保存备注和导出。记录同一轮投稿时请更新原条目。单独点击稿件旁的保存按钮，才会把题名、摘要等文本保存到本机稿件中。附件本身不会保存。
+5. 点 **相近题名** 或 **推荐依据**，核对共同主题、年份和 DOI。可以复制选刊依据，内容不含摘要。点「有相近题名」只查看当前入围名单中有相近论文的刊物。切换影响因子、费用等排序不会换掉入围期刊。直接勾选 2–4 本横向比较，或收藏后再比。**导出** 支持 Excel 可读的 CSV 和离线 HTML 报告。
+6. 可在稿件页 **导入参考文献**，选择 UTF-8 编码的 RIS、BibTeX，或每行一个刊名、ISSN 或 DOI。一次最多 500 条，DOI 只查本地。确认结果后，引用过的已有候选获得 3–5 分的排序调整。匹配分和分区不变。新列表会替换旧列表。换稿请清空稿件。
+7. 在期刊详情记录投稿。**投稿记录** 可修改状态、保存备注和导出。记录同一轮投稿时请更新原条目。单独点击稿件旁的保存按钮，才会把题名、摘要等文本保存到本机稿件中。附件本身不会保存。
 
 ## 数据更新
 
@@ -54,9 +57,9 @@
 
 ## 如何读懂建议
 
-**期刊分区反映刊物在某一分类和年度的位置。稿件自身没有官方分区。** 页面显示当前排序下前 8 本主投候选的中科院大类分区众数和 JCR 相关学科分区众数。两项分别统计，可能来自不同期刊。没有主投候选时用主题分较高的候选说明其分布，不设强制推荐。
+**期刊分区反映刊物在某一分类和年度的位置。稿件自身没有官方分区。** 页面按推荐优先级选取最多 8 本主投候选，显示这些期刊的中科院大类分区众数和 JCR 相关学科分区众数。两项分别统计，可能来自不同期刊。没有主投候选时用主题分较高的候选说明其分布，不设强制推荐。
 
-**匹配分** 由多语 MiniLM 语义检索、中文相邻字和双语术语表、英文归一化词项、词组、刊名和历史发表主题分布共同决定。相同研究对象可能对应不同读者群。分数按当前查询的最佳匹配缩放，跨稿件比较没有统计意义。详情中的命中词包含归并后的词形。题录样本仅用于展示和核对，未把原论文题名回填为打分标签。
+**匹配分** 由多语 MiniLM 语义检索、中文相邻字和双语术语表、英文归一化词项、词组、刊名和历史发表主题分布共同决定。相同研究对象可能对应不同读者群。分数按当前查询的最佳匹配缩放，跨稿件比较没有统计意义。详情中的命中词包含归并后的词形。刊名语义与相近论文会参与排序。每刊取前三篇题名按权重递减汇总，限制总贡献。没有相近题名时，仍然可以依据主题找到该刊。
 
 **投稿建议** 综合主题分、中科院分区、JCR 学科位次和四项研究设计线索。研究论文检查对照、定量结果、跨场景重复及外部验证等表述。综述检查检索、纳入、偏倚与独立核验。质性和人文稿检查材料、分析路径、比较与反思，理论稿检查前提、论证、对照与边界。可手动指定稿型并更正线索。程序不读懂全文逻辑，无法核定原创性、数据真实性、外审质量或是否接受约稿。系统未自动检查实时预警名单、撤稿记录或最新征稿政策。
 
@@ -69,7 +72,7 @@
 ## 数据与许可
 
 - 本项目原创代码、界面和文字采用 [MIT License](LICENSE)。图标来自 [Lucide](https://lucide.dev/)，见 [图标许可](ui/LICENSE-lucide.txt)。列表的彩色刊物缩略图由程序绘制，仅供辨认。
-- [OpenAlex 开放元数据](https://help.openalex.org/access/pricing/) 使用 CC0。2026-12-25 整理 31,422 条来源记录、4,516 个主题，以及 114 本刊的 11,400 条题名、年和 DOI。元数据为不完全快照，不能据此认定期刊当前被收录或核实 APC 报价。[期刊来源字段说明](https://help.openalex.org/data/sources/)
+- [OpenAlex 开放元数据](https://help.openalex.org/access/pricing/) 使用 CC0。2026-12-25 整理 31,422 条来源记录、4,516 个主题，以及 114 本刊供浏览的 11,400 条题录。2.2 的离线检索索引整合了 [OpenAlex 数据镜像](https://huggingface.co/datasets/hilbium/openalex-works) 和既有样本，共 95,624 条。两份样本有重叠。内置题录大部分为英文，中文稿可以跨语种检索。元数据为不完全快照，不能据此认定期刊当前被收录或核实 APC 报价。[期刊来源字段说明](https://help.openalex.org/data/sources/)
 - 离线模型来自 [sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)，使用 Apache-2.0。原始权重和词表未修改，版本与来源见 [模型说明](data/minilm/NOTICE)。模型只在本地推理，不需要在线模型账号。
 - 全刊统计的逐条链接在 [decisions.json](data/decisions.json) 中，例如 [Soil Use and Management](https://bsssjournals.onlinelibrary.wiley.com/journal/14752743) 和 [Journal of Food Science](https://ift.onlinelibrary.wiley.com/journal/17503841)。网页可能滚动更新，查询日期不等同于统计年份。请以出版方说明为准。
 - 中科院文献情报中心期刊分区表和 Journal Citation Reports（© Clarivate）不属于本项目 MIT 许可。第三方整理数据可能有误差，仅供个人参考，不要公开传播本地分区表或含相关指标的导出文件。正式投稿前请复核 [中科院分区表](https://www.fenqubiao.com/landing.html)、[JCR](https://jcr.clarivate.com/)、[Web of Science 收录名单](https://mjl.clarivate.com/) 及期刊作者指南。[Clarivate 的分区算法说明](https://supportcenter.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US)
@@ -83,7 +86,7 @@
 
 ## 从源码启动
 
-建议使用 Python 3.12。Releases 的 `JournalPilot-2.1.0-source.zip` 内已含离线模型，GitHub 自动生成的 Source code 归档不含权重。为便于代码托管，Git 忽略超过 100 MB 的 ONNX 权重。如果从 Git 克隆，安装依赖后用虚拟环境执行 `python tools/download_model.py`，从固定版本下载并校验。已有正确文件时只做离线校验。需要联网安装一次依赖，之后可断网运行。Mac 和 Linux 可在源码目录执行
+建议使用 Python 3.12。Releases 的 `JournalPilot-2.2.0-source.zip` 内已含离线模型，GitHub 自动生成的 Source code 归档不含权重。为便于代码托管，Git 忽略超过 100 MB 的 ONNX 权重。如果从 Git 克隆，安装依赖后用虚拟环境执行 `python tools/download_model.py`，从固定版本下载并校验。已有正确文件时只做离线校验。需要联网安装一次依赖，之后可断网运行。Mac 和 Linux 可在源码目录执行
 
 ```bash
 python3 -m venv .venv
@@ -111,7 +114,7 @@ PYTHONPATH=. python tests/retrieval_check.py --lexical
 PYTHONPATH=. python tests/retrieval_check.py
 ```
 
-本机已通过 33 项自动化测试，检查了 29 组虚构示例的中英文查询、分区缺失、中文文档、分组规则与语言筛选。还实测了学科导航、三种界面语言模式、导入、本地记录、对比和导出。用 109 本带 SCIE 标记且未标为综述刊的样本刊各 4 条已发表英文题名回查，原刊进入前十的数量为关键词版 68/436，多语混合版 78/436。样本很小、学科不均且只含已发表稿件。这项自测不衡量录用概率或实际投稿成功率。标题本身提供的信息有限，建议同时填写摘要和关键词。
+本机已通过 44 项自动化测试，另测了 29 组虚构双语稿件、页面导入、核对相近论文、参考文献去重、对比、导出及异步操作。使用 `python tests/benchmark.py --panel all --fields` 可在不加载分区表的情况下复测两组题名和中英示例。520 篇均衡样本和 550 篇 Crossref 样本原刊进入前十的数量分别为 89 和 95。另用同一份本地分区快照对 109 本 SCIE 样本刊回查，关键词版 85/436，语义混合版 176/436。后者题录较密，学科不均。详见[测试范围、结果与局限](docs/COMPARISON.md)。
 
 macOS 构建需要 Xcode 命令行工具。在源码目录执行
 
@@ -122,7 +125,7 @@ PYTHON="$PWD/.build/bin/python" bash mac/build.sh
 dist/刊向双语版.app/Contents/MacOS/JournalPilot --smoke-test
 ```
 
-`main.py` 负责本地服务和个人状态，`catalog.py` 负责数据关联与更新，`manuscript.py` 负责稿件提取，`matcher.py` 负责候选与投稿分组，`semantic.py` 负责离线向量。修改内置主题词表后运行 `python semantic.py` 重建向量。`ui/` 为原生 HTML、CSS、JavaScript，`mac/` 为 WebKit 外壳及打包脚本。
+`main.py` 负责本地服务和个人状态，`catalog.py` 负责数据关联与更新，`manuscript.py` 负责稿件提取，`matcher.py` 负责候选与投稿分组，`semantic.py` 负责离线向量。`evidence.py` 负责相近论文，`references.py` 负责参考文献。修改内置主题词表后运行 `python semantic.py` 重建主题向量。修改刊名或题录后运行 `python tools/build_vectors.py` 重建对应索引。`ui/` 为原生 HTML、CSS、JavaScript，`mac/` 为 WebKit 外壳及打包脚本。
 
 
 ### 打包 Windows x64

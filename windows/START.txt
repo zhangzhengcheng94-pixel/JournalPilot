@@ -1,4 +1,4 @@
-刊向 JournalPilot 2.1.0  •  Windows 10 / 11 x64
+刊向 JournalPilot 2.2.0  •  Windows 10 / 11 x64
 
 1. 把整个 ZIP 解压至本地短路径，例如 C:\Apps。不要单独移动 EXE。
 2. 双击 JournalPilot.exe。第一次加载模型需要一点时间。请保留控制台窗口。
